@@ -1,0 +1,82 @@
+{
+  "compiler": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "source_sha256": {
+    "GiantSpider/Basic.lean": "7b8e52f6b4d784ced6293bd8908dc27dd3aea4ee6a24823068e143f411f6d227",
+    "GiantSpider/Search.lean": "f93672d2ea61e936ec01ed43c5efb1dc767a8584257180d40a2939b91c8d544e",
+    "GiantSpider/Traversal.lean": "3ce5b908606957eca51376731cfc1d3de654f75242b6909f8a39d85ff24aff10",
+    "GiantSpider/Counting.lean": "6d1c314b97ea8b99fb156b63dc8cba06fbf4c1271f4929563b04c07539b2091e",
+    "GiantSpider/Sharpness.lean": "18ca3f7f4597f10ff9d4a445de05e85669b475dea6c8140422974ff9e881b0f2",
+    "GiantSpider/Oriented.lean": "04f3a783359d451b8fc182393cfc4e9c5243c4980cd06041fa99157b84dbff5e",
+    "GiantSpider.lean": "d0dcca4f9a8d5c8c0a49c3c4ed07379f2637768ab6fb2345d07e0239a7e0562a",
+    "Audit.lean": "ec2eca76751a013df9ec477be2e089d91947564d44565d1baaf0570aac02887c",
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lakefile.toml": "0fa0daee00b2622f3e322e4c0227ad865691d37b6cc0ec3c1de1a50417bc4059",
+    "lake-manifest.json": "1a432b94bae3db69ba5013ae6c1d1d284fa6af7e184018dc9a6a255b2e4012dc",
+    "verify.py": "8820702ee8414b1e5d48b672d0817c95a6435af6ece5e3ec494926dfe3ac6195"
+  },
+  "fresh_local_build": [
+    "GiantSpider/Basic.lean",
+    "GiantSpider/Search.lean",
+    "GiantSpider/Traversal.lean",
+    "GiantSpider/Counting.lean",
+    "GiantSpider/Sharpness.lean",
+    "GiantSpider/Oriented.lean",
+    "GiantSpider.lean",
+    "Audit.lean"
+  ],
+  "warningAsError": true,
+  "axioms": {
+    "GiantSpider.search": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.traversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.giant_spider": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.spider_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.sharpness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.oriented_counterexamples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.oriented_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.oriented_eighteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.oriented_proportional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GiantSpider.oriented_conjecture_false": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "leanchecker": "replaying GiantSpider with --fresh",
+  "exit_code": 0
+}
