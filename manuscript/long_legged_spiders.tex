@@ -1,0 +1,2667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,amsthm,mathrsfs}
+\usepackage{booktabs,enumitem,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Frederic Folz},
+  pdftitle={Giant spiders with long legs in oriented graphs},
+  pdfsubject={Sharp minimum outdegree uniformly in the number of legs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{itemsep=3pt,topsep=5pt}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=4000
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{walktransition}{%
+  \fancyhead[L]{\small\color{ink}2--3\quad From the short walk to disjoint paths}}
+\fancypagestyle{drawstwo}{%
+  \fancyhead[L]{\small\color{ink}3--4\quad Drawing paths and building two legs}}
+\fancypagestyle{twoandreturn}{%
+  \fancyhead[L]{\small\color{ink}4--5\quad Two legs and returns to a predecessor}}
+\fancypagestyle{frequent}{%
+  \fancyhead[L]{\small\color{ink}5--6\quad Frequent returns and rare visits}}
+\fancypagestyle{fromvisits}{%
+  \fancyhead[L]{\small\color{ink}6--7\quad Using rare visits to grow legs backwards}}
+\fancypagestyle{regionstart}{%
+  \fancyhead[L]{\small\color{ink}7--8\quad From growing legs backwards to choosing a region}}
+\fancypagestyle{bothreserves}{%
+  \fancyhead[L]{\small\color{ink}9--10\quad Finishing with single vertices or pairs}}
+\title{Giant spiders with long legs in oriented graphs}
+\author{Frederic Folz\\[0.3em]
+\small Altifina Discovery Lab\\
+\small 66802 \"Uberherrn, Germany\\
+\small\href{mailto:research@altifina.com}{research@altifina.com}
+\quad\textbar\quad
+\href{https://altifina.com/research}{altifina.com/research}}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the oriented giant spider conjecture for all sufficiently
+large leg lengths, uniformly in the number of legs. There is an
+absolute \(K\) such that, for every \(k\ge K\) and \(\ell\ge1\),
+minimum outdegree \(\lceil k\ell/2\rceil\) forces \(\ell\)
+directed paths of length \(k\) meeting only at their common
+last vertex. The degree is sharp. The proof relates the
+distribution of visits by a short walk to a configuration on
+about \(k\ell\) vertices. Away from this configuration we use
+the spread of the walk to construct disjoint paths. Inside it
+we account for the last few vertices needed to attain the exact
+degree bound.
+\end{abstract}
+
+\section{Introduction}
+
+How many disjoint directed paths can be made to end at the same
+vertex if we control only the number of arcs \emph{leaving} each
+vertex? For positive integers \(k,\ell\), write \(S^-_{k,\ell}\)
+for the spider consisting of \(\ell\) directed paths of \(k\) edges
+each, pairwise disjoint except for their common final vertex.
+The paths are its \emph{legs} and the final vertex is its
+\emph{root}. We seek a subgraph and are free to choose the root.
+All graphs here are finite. An oriented graph has no loops,
+multiple arcs or pairs of opposite arcs. Paths and cycles are
+directed and simple. Their order counts vertices.
+
+\begin{theorem}\label{main}
+There is an absolute integer \(K\) such that for every pair
+of integers \(k\ge K\) and \(\ell\ge1\), every nonempty oriented
+graph \(G\) with
+\[
+                       \delta^+(G)\ge \left\lceil k\ell/2\right\rceil
+\]
+contains \(S^-_{k,\ell}\). This degree bound is best possible
+for every such pair.
+\end{theorem}
+
+Put \(d=\lceil k\ell/2\rceil\). A regular tournament on \(2d-1\)
+vertices has outdegree \(d-1\) and fewer than the \(k\ell+1\)
+vertices needed. For example, on a circle of \(2d-1\) vertices
+send each vertex to the next \(d-1\). This proves sharpness.
+
+Hons et al.~\cite[Conjecture~1.7]{hons} proposed the bound in
+Theorem~\ref{main} for all \(k\ge2\), and the bound \(k\ell\)
+for general digraphs. The latter holds, whereas the oriented
+bound fails at \(k=2\) for every \(\ell\ge5\)~\cite{short}.
+Theorem~\ref{main} confines possible exceptions to finitely many
+leg lengths. It gives no numerical value of \(K\) and leaves open
+whether the oriented bound holds for every \(k\ge3\).
+
+The one-leg case is Thomass\'e's directed path conjecture.
+We will also use this path bound to supply missing vertices
+when assembling several legs.
+For \(g\ge1\), the next lemma follows from our
+preprint~\cite[Theorem~1]{equality}. We include the finite proof
+in Appendix~\ref{app:path}.
+
+\begin{lemma}\label{lem:path}
+Let \(g\ge0\) be an integer. A nonempty oriented graph of minimum
+outdegree at least \(g\) contains a path of order \(2g+1\).
+\end{lemma}
+
+\subsection*{Why one threshold suffices}
+
+If no absolute threshold works, there is a sequence of
+counterexamples with \(k\to\infty\). We keep all counts together.
+In particular \(\ell\) can be constant, grow arbitrarily slowly
+or grow much faster than \(k\).
+Throughout the proof an assertion that a
+construction is possible means it is possible for all sufficiently
+late members of the sequence. We can pass to further subsequences
+in a contradiction argument. In particular a nonnegative ratio
+can be taken to tend to zero or to be bounded below by a positive
+constant. Errors in estimates asserted at every vertex or every
+set are uniform over those choices. A fixed parameter is independent
+of the sequence index once chosen. We write \(d^+_S(v),d^-_S(v)\)
+for the numbers of outneighbours and inneighbours in \(S\), and
+\(e(A,B)\) for the number of arcs from \(A\) to \(B\).
+Trimming a row means retaining a specified number of its outgoing
+arcs. Passing to a sink strong component preserves all outgoing
+arcs of its vertices. We can always shorten a leg by dropping
+vertices from its beginning.
+
+\subsection*{What can happen at equality?}
+
+To construct the spider we need \(k\ell=2d+O(1)\) vertices off
+the root. Imagine drawing short pieces of the legs in succession.
+If a piece of order \(t\) uses each vertex with probability at
+most \(t/((2+\delta)d)\), the accumulated load of about \(2d/t\)
+pieces remains strictly below one. This leaves room to avoid
+earlier choices and to reserve vertices for connections. The
+first question is what can prevent this strict saving.
+
+\begin{definition}\label{def:config}
+A \emph{configuration} consists of disjoint sets \(A,B,X\)
+of orders \(a,b,b\), a bijection \(y\mapsto x_y\) from \(B\)
+to \(X\), and arcs \(y\to x_y\). We call \(y\) a \emph{label}
+and \(x_y\) its \emph{partner}. Write \(H=A\cup B\cup X\)
+for its support. We also specify a set \(J\) of possible partners
+with \(X\subseteq J\) and \(J\cap(A\cup B)=\varnothing\).
+We require
+\[
+ \begin{aligned}
+ a+2b&=2d+o(d),\\
+ d_A^+(u),\ d_A^-(u)&=a/2+o(d),&
+ d_B^+(u)&\ge b-o(d) &&(u\in A),\\
+ d_A^-(y)&\ge a-o(d),&
+ d_{A\cup B\cup J}^+(y)&\ge d-o(d) &&(y\in B),\\
+ d_{A\cup B}^+(z)&\ge d-o(d) &&&&(z\in J).
+ \end{aligned}
+\]
+At tolerance \(\epsilon>0\) each error is at most \(\epsilon d\)
+in absolute value, with one-sided bounds interpreted in the
+indicated direction. Either \(A\) or \(B\) may be empty.
+\end{definition}
+
+The support counts one partner per label. The extra choices in
+\(J\) will allow us to change these assignments. No bound on
+\(|J|\) is needed. A configuration found after trimming persists
+on restoring arcs, since orientation still bounds each internal
+degree in \(A\) by \(a-1\) minus the opposite degree.
+
+The two extreme forms of the configuration explain the main
+difficulty. If \(b=0\), the graph on \(A\) is close to a regular
+tournament. If \(a=0\), a walk can alternate between labels and
+partners, going from a label to its own partner and from a partner
+to almost any label. Both forms use about \(2d\) vertices, but
+that count alone can fall short even by a single vertex. In the
+second form it also matters where a leg of odd length can start.
+
+\subsection*{Proof strategy}
+
+Start a short walk at any vertex and try to spread its visits
+over more than \(2d\) vertices in the sense above.
+Section~\ref{walk:section} shows that failure produces a
+configuration. We discourage arrivals at the most visited
+vertices. If one of them still receives too many visits, many
+vertices must have almost all their targets among the most
+visited ones. Orientation limits their number. Equality in
+this count accounts for \(A\). Counting the choices of the other
+frequently visited vertices gives the pairs.
+
+In the absence of a configuration we have two ways to build
+a spider. Think of a visit to a predecessor of a vertex \(r\)
+as a chance to end a leg at \(r\).
+\begin{itemize}
+\item \emph{Grow forwards.} If these chances recur often enough,
+we can use some of the predecessors repeatedly as endpoints.
+From each endpoint take several short walks with the strict
+saving above, then come back to a predecessor. We vary the
+length of the outward journey to keep the returns from overusing
+any one vertex. Section~\ref{walk:joining} lets us draw these
+pieces disjointly. Every path can finish with one edge to \(r\).
+Section~\ref{fixed:occupation} makes this precise. For two legs
+we can bring both ends to an interval of a given path,
+as shown in Section~\ref{two:section}.
+\item \emph{Grow backwards.} For three or more legs we can
+remember the last \(k\) vertices of a walk and avoid repeating
+them. There are still at least \(d/4\) choices at each step.
+Section~\ref{fixed:walk} shows how to choose the walk so that
+repeated chances to visit one vertex would supply just the
+predecessors needed above. If the forward construction fails,
+a block of this walk can have an arbitrarily small chance per
+step of visiting a specified vertex, with a controlled error.
+
+Choose a common root and reserve a different colour for each
+leg. In one colour count the ways to reach the root at
+successive lengths. We can prepend a block to a path by
+adding its vertices to the colour. The visit bound makes the increase
+in colour density needed for a whole leg much smaller than
+\(1/\ell\). Since the graph may be arbitrarily large, we impose
+colours only where two legs are likely to meet.
+Section~\ref{insert:section} carries this out.
+\end{itemize}
+
+A configuration can leave no margin in the vertex count. Here
+the extra information about possible partners in \(J\) pays off.
+A path may spend many of the original partners. If \(A\) is
+large we can choose \emph{all} partners after finding the paths.
+If \(A\) is small we can replace an arc of a path by a short
+detour to recover a missing pair. In both cases we finish
+the paths from a reserve of single vertices or whole pairs. To read this
+part first, go to the statements in Section~\ref{dense:prelude}
+and then to Sections~\ref{dense:sec} and~\ref{dense:pairs}.
+
+Here is a way to see the last difficulty even in the idealized
+count \(a=0,\ b=d\). Suppose we set one pair aside for the root
+and plan to use whole pairs on the legs. For even \(k\) we would
+need \(\ell k/2=d\) pairs, and only \(d-1\) remain.
+For odd \(k\), imagine instead that we can start every leg with
+one extra vertex. Then the remaining demand is
+\(\ell(k-1)/2\le d-1\) pairs for \(\ell\ge2\).
+Thus the freedom to choose a starting vertex can change the
+count at equality. Section~\ref{dense:pairs} keeps track of
+this freedom even when some pairs have already been used.
+
+\begin{proof}[Proof of Theorem~\ref{main} from these ingredients]
+Take a counterexample sequence as above. One leg is excluded by
+Lemma~\ref{lem:path}, since \(2\lceil k/2\rceil\ge k\).
+For \(\ell\ge2\) take a sink strong component after trimming
+to \(d\) outgoing arcs per vertex. Proposition~\ref{two:result}
+for two legs and Lemma~\ref{extract:initial} for three or more
+show that the graph must contain a configuration with errors
+\(o(d)\), on a subsequence. Indeed, otherwise we could exclude
+some fixed positive tolerance.
+
+With many legs we may need paths from outside the configuration.
+Section~\ref{grow:section} shows how to choose a region in which
+the entering paths pay for the loss in degree. We need two
+estimates. Even a small loss at every vertex could add up to
+more than these paths supply. A small average loss alone could
+leave individual vertices with too few targets.
+
+Both estimates come from the same count. Follow competing paths
+one vertex at a time. After a path has acquired \(k\) new vertices
+it can leave its whole past behind.
+This leads to Proposition~\ref{grow:main}, which rules out the
+counterexamples for all \(\ell\ge2\) together.
+\end{proof}
+
+\clearpage
+\begingroup
+\small
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\endgroup
+
+\subsection*{Two bounds on visits}
+
+The two walks in the proof answer different questions.
+Both are used when configurations at some fixed tolerance are absent.
+
+\smallskip
+\noindent\textbf{Growing forwards.}
+From \emph{each} start we can choose a walk of fixed length \(t\)
+whose expected number of visits to any one vertex is at most
+\(t/((2+\delta_0)d)\), excluding time zero
+(Lemma~\ref{walk:forward}). The strict saving over \(t/(2d)\)
+lets us draw disjoint pieces. The difficulty is to bring
+their ends back together.
+
+\smallskip
+\noindent\textbf{Growing backwards.}
+In a putative counterexample with \(\ell\ge3\), the hypotheses
+of Lemma~\ref{fixed:projection} cannot all hold.
+We can then aim for \(\varepsilon b/d\) over a block of \(b\)
+steps, for any fixed \(0<\varepsilon<1\). Here we pay for
+exceptional starts by their stationary mass
+(Lemma~\ref{fixed:supply}). We can afford this because we now
+work with many possible continuations at once, all leading
+to the same root.
+\clearpage
+
+\section{Spreading a short walk}\label{walk:section}
+
+We first isolate a consequence of orientation which will also
+be useful when we finish the legs.
+
+\begin{lemma}\label{partners}
+Suppose \(A,B,J\) satisfy the order and degree conditions in
+Definition~\ref{def:config}, before any partners are assigned.
+Even after excluding any \(o(d)\) vertices from \(J\), the
+following hold. Each remaining vertex of \(J\) receives from
+at most \(a/2+o(d)\) labels. Any \(t\) labels send at least
+\[
+                        t(a/2+t/2-o(d))
+\]
+arcs to the remaining \(J\). We can assign distinct partners
+to all but \(o(d)\) labels, and to all labels if \(a=\Omega(d)\).
+\end{lemma}
+
+\begin{proof}
+A possible partner sends to at least \(d-o(d)\) vertices of
+\(A\cup B\), so receives from at most \(a+b-d+o(d)=a/2+o(d)\).
+Each label sends to only \(o(d)\) vertices of \(A\), so it
+has \(d-o(d)\) or more targets in \(B\) and the remaining \(J\).
+Of the arcs from the \(t\) labels at most
+\(t(b-t)+\binom t2\) go to \(B\), giving the bound.
+Hence \(t\) labels have at least \(t\) possible partners between
+them once \(t\) exceeds a common \(o(d)\) threshold. Add that
+many dummy partners adjacent to every label and apply Hall's
+theorem. If \(a=\Omega(d)\), one label alone offers enough
+choices for all smaller \(t\), and no dummies are needed.
+\end{proof}
+
+Now start a walk at a specified vertex. Can we distribute its
+visits as if it had more than \(2d\) vertices to choose from?
+We give low preference to vertices with large expected occupation.
+At equality a count using orientation will give exactly the sets
+in Lemma~\ref{partners}.
+
+\begin{lemma}\label{walk:forward}
+Let \(d\to\infty\), and trim the outgoing arcs of a nonempty
+oriented graph to \(d_*=d-o(d)\le d\) at each vertex.
+Suppose configurations at some fixed positive tolerance
+are excluded. There are fixed \(t\ge1,\delta_0>0,C_0>1\) such
+that eventually each \(x\) admits a transition matrix \(P^x\)
+supported on the trimmed arcs, with entries on every such arc in
+\([1/(C_0d),C_0/d]\), satisfying
+\[
+             \sum_{i=1}^{t}(P^x)^i(x,y)
+                         \le \frac{t}{(2+\delta_0)d}
+                           \qquad\text{for every }y .
+\]
+For some fixed \(\delta>0\) there is also a distribution
+on paths starting at \(x\) and adding \(t\) vertices whose set
+\(Q\) satisfies
+\[
+ \Pr_x(y\in Q)\le \frac{t}{(2+\delta)d},
+ \qquad \Pr_x(y,z\in Q)=O(d^{-2})\quad(y\ne z).
+\]
+\end{lemma}
+
+\begin{proof}
+For an integer \(j\ge2\) take \(t=L=j\). For trial probability
+masses \(\lambda\) let \(p_v=\lambda_v/\max\lambda\) and let
+\(g_v=g(p_v)\), where \(g\) equals \(L\) on \([0,1-1/L]\)
+and decreases linearly to \(1\) at 1. Put
+\[
+ a_u=\left(\frac1{d_*}\sum_{u\to v}g_v\right)^{-1},
+ \qquad P_{uv}=a_u g_v\mathbf1_{\{u\to v\}}/d_* .
+\]
+For the specified start \(x\), put
+\[
+               \nu=t^{-1}\sum_{i=1}^t e_xP^i ,
+\]
+where \(e_x\) is unit mass at \(x\). The map
+\(\lambda\mapsto\nu\) is continuous on the probability
+simplex. Take a fixed point by Brouwer's theorem.
+Thus \(p=\nu/\max\nu\). We claim that for some fixed \(j\),
+eventually at every start we have \(\max\nu\le1/((2+1/j)d)\).
+
+Otherwise take violating fixed points with \(j\to\infty\) in
+successively later graphs. At a maximizer \(r\),
+\[
+ \sum_v p_v\le(2+o(1))d,\qquad
+ \|pP-p\|_1\le 2/(t\max\nu)=o(d),\qquad (pP)_r=1+o(1).
+\]
+Indeed \(\nu(V)=1\) and the discrepancy telescopes between
+times \(1\) and \(t+1\).
+At \(r\) both probabilities are at most \(1/d_*\), since
+\(g_r=1\). Hence \(\sum_u p_u a_u\ge d-o(d)\).
+
+Take \(M\to\infty\) with \(M^2<L\) and
+\(\sum_{M^{-3}<a_u<M^{-1}}p_u=o(d)\), by averaging over the
+disjoint intervals for \(M_i=2^{3^i}\) in the upper half of the
+eligible indices. Define
+\[
+ H_0=\{v:g_v\le M^2\},\quad
+ A_0=\{u\in H_0:a_u\ge M^{-1}\},\quad
+ B_0=H_0\setminus A_0,\quad Y=V\setminus H_0.
+\]
+Write \(h=|H_0|\), \(m=|A_0|\). Vertices of \(H_0\) have mass
+\(1-o(1)\), so \(h=O(d)\). A row with \(a_u\ge M^{-1}\)
+has at most \(d_*/M\) targets outside \(H_0\). Such a row
+exists by the lower bound on \(\sum p_u a_u\), so \(h\ge d-o(d)\).
+Orientation gives
+\[
+         md-o(d^2)\le e(A_0,H_0)
+            \le m(h-m)+\binom m2,\qquad m\le 2(h-d)+o(d),
+\]
+where the last bound follows by division when \(m=\Omega(d)\)
+and from the bound on \(h\) when \(m=o(d)\).
+
+Rows in \(B_0\) send \(o(d)\) total mass to \(H_0\), since rows
+with \(a_u\le M^{-3}\) send a proportion at most \(1/M\)
+there and intermediate rows have total mass \(o(d)\).
+Counting the incoming mass gives
+\[
+ h-o(d)\le(pP)(H_0)\le m+p(Y)+o(d),\qquad
+ 2d-o(d)\le2h-m\le\sum_v p_v+o(d)\le2d+o(d).
+\]
+Consequently \(p(Y)=|B_0|+o(d)\), and \(Y\) sends all but
+\(o(d)\) of its mass to \(H_0\). By the same row estimate,
+all but \(o(d)\) of the mass in \(Y\) lies on rows with
+\(a_u\ge M^{-1}\). Let \(J\) be these rows in \(Y\), so each
+member sends to \(d-o(d)\) vertices of \(H_0\).
+
+\paragraph{Recovering the partners.}
+Almost every target of a typical label outside \(H_0\) must
+itself be a possible partner. Indeed
+\(p(Y\setminus J)=o(d)\). There are only \(o(d)\) vertices there
+with \(g_v<L\), since each has mass at least \(1-1/L\).
+On every arc into the others we have \(P_{uv}\ge1/d_*\), since
+\(g_v=L\) is the largest weight. As \((pP)(Y\setminus J)=o(d)\)
+and each label has mass \(1-o(1)\), there are only \(o(d^2)\)
+arcs from \(B_0\) into \(Y\setminus J\).
+
+The bounds on \(e(A_0,H_0)\) differ by \(o(d^2)\), since
+\(2h-m=2d+o(d)\). Thus missing pairs within \(A_0\) and missing
+arcs from \(A_0\) to \(B_0\) also total \(o(d^2)\).
+Discard \(o(d)\) vertices from \(A_0,B_0\) so that every remaining
+vertex is incident with only \(o(d)\) of the indicated exceptions,
+including the arcs to \(Y\setminus J\) among the exceptions
+at labels. Such thresholds follow by
+taking the square root of the total number of exceptions.
+Write \(A,B\) for the survivors. The internal outdegrees in \(A\) are
+\(d_*-|B_0|+o(d)=m/2+o(d)\) by the row bound at \(A_0\).
+The missing pairs give the corresponding indegrees. Every
+surviving label has \(d-o(d)\) targets in \(A\cup B\cup J\).
+The vertices of \(J\) still send to \(d-o(d)\) vertices of
+\(A\cup B\). Apply Lemma~\ref{partners} and discard the \(o(d)\)
+unmatched labels. This gives the excluded configuration, proving
+the claim about \(j\).
+
+For this fixed \(j\) the entries on arcs lie between
+\(1/(Ld_*)\) and \(L/d_*\). The probability of a repetition
+including a return to the start is \(O(t^2L/d_*)=o(1)\).
+Conditioning on simplicity therefore gives the stated path
+bounds, using the visit estimate with \(\delta=1/(2j)\) and
+the single-step bound twice for each pair of specified times.
+\end{proof}
+
+\section{Drawing disjoint paths}\label{walk:joining}
+\thispagestyle{walktransition}
+
+We want to draw about \(2d\) vertices in short pieces while
+keeping some vertices in reserve for connections. Each draw
+can make some choices unavailable. We increase the weights of
+the survivors to compensate, tracking the chance of hitting
+one vertex and the chance of hitting two. To compare pieces of different orders, give each
+possible draw \(P\) a weight \(\sigma(P)\). We normalize by the
+number of vertices supplied. For example, on sets of order \(t\)
+give each set its probability divided by \(t\). This makes
+\(\sum_P |P|\sigma(P)=1\). We can afford a small loss in this
+sum when discarding unsuitable sets.
+
+\begin{lemma}[Weighted draws]\label{walk:draw}
+Fix \(\delta>0\). There are small constants \(\omega,\theta>0\)
+depending only on \(\delta\) with the following property.
+Consider at most \(\exp(o(d))\) systems of nonnegative weights
+on nonempty sets \(P\) of size at most a fixed \(N\), using at
+most \(\exp(o(d))\) vertices in total. The sets may carry extra
+data. Suppose each system satisfies, uniformly for \(y\ne z\),
+\[
+ 1-\omega\le\sum_P |P|\sigma(P)\le1,\qquad
+ \sum_{P\ni y}\sigma(P)\le\frac1{(2+\delta)d},\qquad
+ \sum_{P\supseteq\{y,z\}}\sigma(P)=O(d^{-2}).
+\]
+Choose a Bernoulli reserve of any fixed density \(0\le\theta'\le\theta\).
+For a sequence of adaptive requests for these systems there is a
+randomized rule drawing a set from the support of each requested system
+with modified probabilities. The sets are disjoint and avoid
+the reserve with
+probability of failure \(o(1)\), provided the total realized
+size never exceeds \(2d+o(d)\). Requests can use the entire past
+and the reserve. The total size bound is required along all
+unfinished runs as well.
+\end{lemma}
+
+\begin{proof}
+Choose \(\omega,\theta\) so small that
+\[
+ \frac{1/(2+\delta)+2\omega}{1-4\omega}
+       <\frac1{2+\delta/2},\qquad
+ 1-\theta>\frac{2+\delta/4}{2+\delta/2}.
+\]
+Initially put \(w_v=0\) in the reserve and \(w_v=1/(1-\theta')\)
+elsewhere. For every system monitor
+\[
+ Z=\sum_P |P|\sigma(P)\prod_{v\in P}w_v,\qquad
+ D_y=d\sum_{P\ni y}\sigma(P)
+                 \prod_{v\in P\setminus\{y\}} w_v .
+\]
+The initial expectations are at least \(1-\omega\) for \(Z\)
+and at most \(1/(2+\delta)\) for \(D_y\). Each polynomial has
+bounded coefficient sum, and coefficients involving a given
+variable total \(O(1/d)\) by the one- and two-vertex estimates.
+These latter sums themselves sum to \(O(1)\) over the variables.
+Changing one reserve indicator therefore gives squared difference
+bounds summing to \(O(1/d)\). The independent bounded difference
+inequality gives initial deviations below \(\omega/2\) except
+with probability \(\exp(-\Omega(d))\) per test.
+
+Fail before a draw if \(Z<1-4\omega\) or any
+\(D_y>1/(2+\delta)+2\omega\) for the requested system.
+Otherwise draw with probabilities proportional to
+\[
+                   \sigma(P)\prod_{v\in P}w_v .
+\]
+With normalizer \(A\ge Z/N\), conditional mean size \(m=Z/A\)
+and inclusion probabilities \(\pi_y\), we have
+\[
+            \pi_y=\frac{w_yD_y}{d A}
+                 \le\frac{m w_y}{(2+\delta/2)d}.
+\]
+Fail also if the cumulative conditional mean size including this
+draw would exceed \((2+\delta/4)d\). On drawing, update
+\[
+              w_y\ \longleftarrow\
+                     w_y\frac{\mathbf1_{\{y\notin P\}}}{1-\pi_y}
+                    \quad\text{simultaneously for all }y .
+\]
+Each surviving positive reciprocal decreases by at most
+\(m/((2+\delta/2)d)\), so the second inequality in the choice
+of constants bounds the weights throughout. This also justifies
+the update inductively for large \(d\), since then \(\pi_y=O(1/d)\).
+Used and reserved vertices retain weight zero. Pair inclusion
+probabilities are \(O(1/d^2)\), by bounded weights and \(A\ge Z/N\).
+
+Freeze at failure or completion. There are \(O(d)\) draws.
+The sum of realized sizes minus their conditional means is a
+martingale with increments bounded by \(N\). The cumulative
+mean guard therefore fails with probability \(o(1)\) by Azuma's
+inequality, using the bound on realized size and allowing \(N\)
+for the proposed next mean.
+
+Each test changes by \(O(1/d)\) per step, by the coefficient
+bounds at the at most \(N\) zeroed factors and a relative
+\(O(1/d)\) change in all other positive factors. Its conditional
+drift is \(O(1/d^2)\). Indeed the probability of avoiding all
+factors of a monomial is the product of their individual
+avoidance probabilities up to \(O(1/d^2)\), by the pair bound.
+The update cancels this product. Subtracting the drift and
+applying Azuma's inequality gives failure probability
+\(\exp(-\Omega(d))\) for a further deviation of \(\omega\)
+at any specified test and time. A union bound proves the lemma.
+In particular one may stop for other reasons or make other
+random choices between draws, provided these do not change the
+weights or reveal future draw randomness.
+\end{proof}
+
+\section{Two legs}\label{two:section}
+\thispagestyle{drawstwo}
+
+\begin{proposition}\label{two:result}
+Let \(d=k\to\infty\). A strongly connected oriented graph of
+minimum outdegree at least \(k\) with configurations excluded at
+some fixed tolerance eventually contains \(S^-_{k,2}\).
+\end{proposition}
+
+Suppose otherwise. Trim to \(k\) outgoing arcs per vertex and take
+a sink strong component \(G\). Choose \emph{any} path \(P\) of
+order \(k\), for instance by extending greedily. We shall grow
+two paths, returning periodically to \(P\). Only a short interval
+of \(P\) will be needed to bring the two paths together.
+
+\subsection{Returning to a given path}
+
+First we show that every set retaining almost the full outdegree
+must meet \(P\) in many vertices. We use a simple observation about
+a prescribed last vertex.
+
+\begin{lemma}\label{two:end}
+In a strongly connected oriented graph of minimum outdegree
+at least \(g=\lceil4k/5\rceil\), every vertex \(y\) ends a path
+of length \(k\), for large \(k\).
+\end{lemma}
+
+\begin{proof}
+Delete \(y\) and take a sink strong component. Delete a predecessor
+of \(y\) there and take a new sink component inside the remainder
+of that component. Continue until we have deleted \(k-g+1\)
+vertices, always choosing a predecessor of the last deletion.
+Such a predecessor exists because the preceding component was
+strong and the only exit from the new sink within it is through
+the deleted vertex. Internal minimum outdegree drops by at most
+one per step, so we never run out of vertices.
+
+Read the deletions backwards as a path to \(y\). In the final
+component a longest path has order at least
+\(2(2g-k-1)+1\ge k\) by Lemma~\ref{lem:path}.
+If its end hits a deleted vertex we can continue to \(y\).
+Otherwise all its targets are on the path, since every exit is
+to a deleted vertex. Its earliest target closes a cycle of order
+at least \(g+1\). Traverse this cycle, ending at the start of
+a shortest route in the component to the last deletion, and
+then follow the deletions to \(y\). The length is at least
+\(g+1+k-g\). In both cases take the last \(k\) edges.
+\end{proof}
+
+If a nonempty subgraph of minimum outdegree at least \(g\)
+misses \(P\), take a sink strong component in it and extend \(P\)
+maximally outside the component. Its end either hits the component
+or closes a cycle of order at least \(k+1\). In the latter case
+traverse the cycle and take a shortest route to the component
+in \(G\). Either way we can enter with at least \(k\) vertices
+before contact. Lemma~\ref{two:end} supplies the other leg inside.
+
+Among nonempty sets \(D\) with minimum internal outdegree \(k-o(k)\),
+minimize the limiting value of \(|D\cap P|/k\) over further
+subsequences. The whole host qualifies and a diagonal choice of
+successively later approximations attains the infimum.
+Then \(S=D\cap P\) has at least \(k/5-o(k)\) vertices, since
+otherwise deleting \(S\) would leave the forbidden subgraph
+off \(P\).
+
+For any fixed \(\beta>0\), every \(T\subseteq S\) of order at
+least \(\beta k\) admits the following ranking of \(D\), for
+some fixed \(c>0\) and all large \(k\). Give \(T\) rank zero.
+In round \(i\ge1\) give rank \(i\) simultaneously to all unranked
+vertices with at least \(ck\) lower-rank targets in \(D\).
+If this could fail with \(c\to0\), the unranked set would have
+minimum internal outdegree \(k-o(k)\) and miss \(T\), contradicting
+minimality. Each vertex of positive rank has a successor exactly
+one rank lower, by its first qualifying round.
+
+We will use \(T=D\cap I\) for intervals \(I\) of \(P\), including
+\(P\) itself. Then every rank is at most \(3k^2\). Here is why.
+If a descending path has at least \(k\) positive-rank vertices
+and ends at positive rank, its end cannot jump down by more
+than \(k\) ranks. Otherwise take the last \(k\) vertices as one
+prefix. For the other, descend from that end by single ranks
+and take the next \(k\) vertices. The jump from the first end
+lands below both prefixes. Continue both paths to rank zero.
+Any meeting is after their prefixes, so we can stop at the
+first meeting, or join along \(I\) if they stay disjoint.
+
+Suppose a rank exceeds \(3k^2\) and descend by single ranks.
+Start two paths at the \(k\)-th and \((k+1)\)-st vertices.
+Repeatedly move an end of maximum positive rank downwards,
+breaking ties arbitrarily and avoiding the other end. All vacated
+ranks are at least the rank being left, so none of the \(ck\)
+or more lower targets has been vacated. Each end still has the
+descent to its start followed by its own path as a witness for
+the jump bound. Thus every step drops at most \(k\) ranks.
+Continue until both ends reach rank zero. Since each starts
+above rank \(2k^2\), both have at least \(k\) vertices. Joining along \(I\) gives the contradiction.
+
+\subsection{One reserve for all the routes}
+
+Trim inside \(D\) for Lemma~\ref{walk:forward}. At each start
+give paths adding \(t\) vertices their probabilities divided
+by \(t\), so their total weighted order is one. Take the
+constants \(\omega,\theta\) from Lemma~\ref{walk:draw}.
+
+Rank first towards \(S\), with \(\beta=1/10\). Choose a small
+fixed \(\epsilon>0\) with \(2\epsilon<c\) for this ranking
+and \(2t\epsilon<\omega\). Partition \(P\) into at most
+\(\lceil 3/\epsilon\rceil\) consecutive intervals of order at
+most \(\epsilon k\). Some interval \(I\) meets \(S\) in
+at least a fixed positive multiple of \(k\) vertices. Rank
+also towards \(I\cap S\), using this multiple for \(\beta\).
+Choose two distinct starts in \(S\setminus I\).
+
+For both rankings fix lists of \(q=\Omega(k)\) lower-rank
+targets at each positive-rank vertex, in order of decreasing
+rank. Omit the two starts from both systems and \(I\) from
+the first, possible by the choice of \(\epsilon\). Discard paths adding a vertex of \(I\) or either
+start, without renormalizing. This costs at most
+\((\epsilon k+2)t/((2+\delta)k)<\omega\) in weighted order, where
+\(\delta\) is the saving in the path laws.
+
+Begin a path at each start. On each path make \(\lceil k/t\rceil\)
+draws from the current end in segments of at most
+\(b=\lceil\sqrt{k}\rceil\) consecutive draws, using full segments
+until the last one. Between segments return to \(S\) by the
+first ranking, taking no steps if already there. After the last
+segment use the second ranking to reach \(I\cap S\). Thus at
+most \(m=2b+2\) routes are needed. All draw starts and route
+starts lie in the set \(U\) reachable within \(tb\) steps from
+\(S\) in \(D\), with
+\[
+               |U|\le 2k(k+1)^{tb+1}=\exp(o(k)).
+\]
+
+Take a Bernoulli reserve \(R\) of density \(\theta\) in \(D\)
+for Lemma~\ref{walk:draw}. The draws have total size
+\(2k+O(1)\), and the paths from \(U\) involve at most
+\(|U|(k+1)^{t+1}=\exp(o(k))\) vertices. Thus their probability
+of failure is \(o(1)\), even with routes taken between draws.
+
+\paragraph{Private colours.}
+Give each vertex independently a blank mark with probability
+\(1-\theta\), otherwise one of \(2m\) colours uniformly.
+The nonblank vertices form \(R\). For any fixed start in \(U\),
+ranking and colour, the probability of no route down the lists
+to rank zero using just this colour after the start is at most
+\[
+                  3k^2\exp(-\theta q/(2m)).
+\]
+Indeed at each step use the first vertex of the desired colour
+in the list. All inspected vertices so far have rank at least
+the present rank, so the new list is fresh.
+
+For a fixed start and ranking, the chance that \(m\) specified
+colours all fail is at most the product of their failure
+probabilities. To see this, condition on the set assigned the
+first colour. Absence of a route in that colour decreases as
+its set grows. The conditional probability of joint failure
+in the other colours increases, since enlarging this set removes
+vertices from their trials. Apply Harris's inequality for the
+independent first-colour indicators and continue by induction.
+Thus the chance of at least \(m\) failures is at most
+\[
+           \binom{2m}{m}(3k^2)^m\exp(-\theta q/2)
+                       =\exp(-\Omega(k)).
+\]
+This sums to \(o(1)\) over both rankings and all starts in \(U\).
+We can give every actual request an unused successful colour.
+
+The paths are disjoint, since draws avoid \(R\), routes use
+disjoint parts of \(R\), and neither operation adds an initial
+vertex. Only the two final arrivals touch \(I\), each after
+at least one step. Follow \(I\) from the earlier arrival to
+the later one. Both paths now end there and have at least \(k\)
+edges. Trimming to the last \(k\) edges proves
+Proposition~\ref{two:result}.
+
+\section{Returning to predecessors of a root}\label{fixed:occupation}
+\thispagestyle{twoandreturn}
+
+Here is the first of two ways to build many legs without a
+configuration. Suppose a walk often steps from a predecessor
+of \(r\) into some set of order \(O(d)\). We will grow paths
+from predecessor to predecessor. The small set helps us control
+their first steps. The predecessors themselves may be far more
+numerous, but each has the same last step available, straight
+to \(r\).
+
+Section~\ref{fixed:walk} will supply the walk. We state what we
+need in terms of weights that change little in one step. A row
+may give very low probabilities to some arcs, provided these
+are rare at vertices of appreciable weight. In the trimmed
+graph write \(N^-(r)\) for the predecessors of \(r\) and
+\(Q(x,U)=\sum_{z\in U}Q(x,z)\).
+
+\begin{lemma}\label{fixed:projection}
+Let \(k\to\infty\), \(\ell\ge2\) and \(d=\lceil k\ell/2\rceil\).
+In a nonempty oriented graph trimmed to outdegree \(d_*=d-o(d)\le d\),
+exclude configurations at some fixed positive tolerance.
+Let \(Q\) be a transition matrix on its arcs with entries at most
+\(C/d\) for a fixed \(C\). Suppose there are weights
+\(0\le w_x\le1\), a vertex \(r\) and a set \(U_0\) of order
+\(O(d)\) such that
+\[
+  w(V)\le d,\qquad \|wQ-w\|_1=o(d),\qquad
+  \sum_{x\in N^-(r)}w_x Q(x,U_0)=\Omega(d).
+\]
+For a fixed \(c_0>0\), call an arc \(xy\) bad if \(Q(x,y)<c_0/d\).
+Suppose for every fixed \(m>0\) each row with \(w_x\ge d^{-m}\)
+has only \(o(d)\) bad arcs. Then eventually there is a spider
+rooted at \(r\).
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise and pass to a counterexample sequence. We
+write \(w_S\) for the restriction of \(w\) to \(S\).
+For each fixed \(j\) we have \(\|wQ^j-w\|_1=o(d)\) by telescoping.
+
+\subsection{A common first step}
+
+Start with \(H=N^-(r)\) and \(J=U_0\). For a small fixed \(a>0\)
+repeatedly remove \(x\) from \(H\) if \(Q(x,J)<a\), or \(z\)
+from \(J\) if \((w_HQ)_z<a\). Regard the two sets as separate
+copies when they overlap. This costs at most \(a w(V)+a|U_0|\)
+in the sum of the lemma, leaving \(\Omega(d)\) weight. In
+particular \(|H|=\Omega(d)\).
+
+From \emph{any} \(x\in H\) take one step of \(Q\) conditioned
+on landing in \(J\). Its law \(\lambda_x\) satisfies
+\[
+        \lambda_x(z)\le C/(ad),\qquad
+        \lambda_x\le K w_H Q/d,\qquad K=C/a^2.
+\]
+Indeed each possible landing site receives weight at least
+\(a\) from \(H\). Thus we can compare all these starts with a
+single walk that visited \(H\) at time zero.
+
+\subsection{Going out and coming back}
+
+Take \(t,\delta_0,C_0\) from Lemma~\ref{walk:forward}. From
+\(x\in H\) take the step just described. Then, for a
+large fixed multiple \(n\) of \(t\), make \(n/t\) forward walks
+of \(t\) steps each, using the matrix for the current vertex at
+each new start. After these \(n\) steps follow \(Q\) to the
+first hit of \(H\). Write \(\tau\) for the number of additional
+steps, possibly zero or infinite. All bounds below are uniform
+in \(x\).
+
+\paragraph{Comparing the walks.}
+Let \(B\) be the event of using no bad arc during the forward
+part. Until such an arc is used, from the landing in \(J\) onwards
+the probabilities of prefixes are bounded by those of the
+\(Q\)-walk from \(w_H Q/d\) times
+\(K_n=K\max\{1,C_0/c_0\}^n\).
+Only \(O_n(d^{n+1})\) vertices can occur on this part, by
+\(|J|=O(d)\) and the outdegree bound. The ones of weight below
+\(d^{-n-2}\) have total weight \(o(1)\). By approximate
+stationarity the chance of visiting any of them before the
+first bad arc is \(o(1)\). Elsewhere a bad choice has probability
+at most \(o(d)C_0/d=o(1)\). Thus \(\Pr_x(B)=1-o(1)\).
+
+\paragraph{A common bound on the return time.}
+For each fixed \(R\ge1\),
+\[
+       \sum_{s=0}^R \sup_{x\in H}\Pr_x(B,\ \tau>s)
+                        \le K_n(n+1)+o(1).
+\]
+Indeed, after the comparison each term is at most \(K_n\)
+times the mass of \(Q\)-walks from \(w/d\) with a visit to
+\(H\) at time zero and none from time \(n+1\) through \(n+1+s\).
+To count these events on one trajectory, shift each forward
+by \(R-s\) steps. This costs \(o(1)\) per term by approximate
+stationarity. The test now asks for a visit at \(u=R-s\)
+and no visit in \([u+n+1,R+n+1]\). All these intervals end
+together. After the first qualifying \(u\), no time from
+\(u+n+1\) onwards can qualify. This leaves at most \(n+1\)
+choices.
+
+For small fixed \(\varepsilon>0\), on a subsequence take a
+fixed \(R\) with \(R\sup_x\Pr_x(B,\ \tau>R)<\varepsilon\)
+eventually. Otherwise the harmonic sum would violate the bound,
+taking limits first for each fixed \(s\). Retain the event \(D\)
+that \(B\) holds, \(\tau\le R\) and the walk through the hit
+is simple. Repetitions cost \(O_{n,R}(1/d)\) by the entry
+bounds and the bounded cost of the initial conditioning. Thus
+\(\Pr_x(D)\ge1-2\varepsilon\) eventually.
+
+\paragraph{Accounting for path order.}
+Fix \(x\in H\) and suppress it in the notation. For a retained path
+let \(P\) be the set of added vertices, excluding \(x\), of order
+\(s=n+1+\tau\le N=n+1+R\). Put \(s=0\) on rejection. Give each
+retained path its original probability divided by
+\[
+                    A_n=\mathbb E s\ge n(1-2\varepsilon).
+\]
+Call these weights \(\sigma_n\), so their total weighted order
+is one, as in Lemma~\ref{walk:draw}. Two specified distinct
+vertices occur together with total weight \(O_{n,R}(d^{-2})\)
+by the bounds at two positions.
+
+We split the weight at each vertex \(y\) into two parts.
+Count the last forward position and all later
+positions as the return. The contribution before the return is
+at most
+\[
+     \frac{O(1/d)+n/((2+\delta_0)d)}{n(1-2\varepsilon)}
+                         \le\frac1{(2+2\delta)d}
+\]
+for fixed \(0<2\delta<\delta_0\), taking \(\varepsilon\) small
+and then \(n\) large. The numerator allows the first step
+and the full visit bound in each forward walk.
+
+Write \(r_n(y)\) for the contribution of the return.
+There is a fixed \(C_1\) independent of \(n,R\) such that
+\(r_n(y)\le C_1/d\). Indeed its first position costs at most
+\(C_0/d\), and position \(j\ge1\) after that costs at most
+\((C/d)\Pr(B,\tau\ge j)\) before division by \(A_n\).
+The probabilities for \(1\le j\le R\) sum to at most
+\[
+        A_n+R\Pr(B,\ \tau>R)+o(1)\le A_n+\varepsilon+o(1),
+\]
+where the additional \(o(1)\) allows discarded repetitions
+at this fixed horizon. This explains the factor \(R\) in
+our choice of the horizon.
+
+\subsection{Why the returns have little overlap}
+
+A vertex frequently used on a short return must have a good
+chance of reaching \(H\) quickly. During a much longer journey
+only a small proportion of the positions can be of this kind
+on the return. Here is a quantitative form of this observation.
+Let \(v_N(y)\) be the probability that a \(Q\)-walk from \(y\)
+hits \(H\) within \(N\) steps, allowing time zero.
+With \(C_2=\max(C,C_0)\),
+\[
+        r_n(y)\le\frac{N C_2}{d A_n}v_N(y),\qquad
+        \sum_y v_N(y) r_{n'}(y)\le\frac{N+1}{A_{n'}}
+\]
+for a second forward length \(n'\) with its own horizon \(R'\).
+For the first inequality, at any return position we still need
+the hit within \(N\) steps. Drop the test for simplicity and
+use the Markov property from that position. For the second,
+write \(B',\tau'\) for the second walk's prefix event and
+return time. At position \(j\) of this return, counting from
+zero, retain only \(B'\) and \(\tau'\ge j\), for \(0\le j\le R'\).
+These tests are determined by then. The conditional probability
+of \(\tau'\le j+N\) is \(v_N\) there. On each trajectory at most
+\(N+1\) indices satisfy \(j\le\tau'\le j+N\). This proves the
+second inequality and hence
+\[
+           \sum_y r_n(y)r_{n'}(y)
+                  \le\frac{N(N+1)C_2}{d A_n A_{n'}} .
+\]
+
+\paragraph{Mixing the lengths.}
+Take the tolerance \(\omega\) of Lemma~\ref{walk:draw}
+for \(\delta\). Choose a small \(\beta>0\) and a large fixed
+integer \(q\) so that
+\[
+               \frac1{2+2\delta}+\beta+\frac{C_1}{q}
+                                      \le \frac1{2+\delta}.
+\]
+Choose \(q\) forward lengths \(n_1<\cdots<n_q\) in order,
+fixing each return horizon before the next length.
+For \(u<v\), discard from \(\sigma_{n_u}\) paths whose return
+contains any \(y\) with \(r_{n_v}(y)>\beta/d\).
+If \(N_u\) bounds the earlier path order, the weighted order
+of its paths using \(y\) on the return is at most \(N_u r_{n_u}(y)\).
+Bound the indicator of the test on \(y\) by
+\(d r_{n_v}(y)/\beta\). The discarded weighted order is at most
+\[
+            N_u(d/\beta)\sum_y r_{n_u}(y)r_{n_v}(y).
+\]
+It is at most \(\omega/(2q)\) by choosing \(n_v\) large enough
+for all earlier \(u\), since \(A_{n_v}\ge n_v(1-2\varepsilon)\).
+Only finitely many passages to subsequences are needed.
+
+Average the \(q\) remaining systems without renormalizing.
+For each \(y\), at most one system still contributes return
+weight above \(\beta/d\), namely the last one that did so
+before deletion. The averaged weight at \(y\) is thus at most
+\(1/((2+\delta)d)\), and the total weighted order is at least
+\(1-\omega/2\).
+
+\paragraph{Finishing the legs.}
+Choose \(\ell=o(d)\) distinct initial vertices in \(H\).
+Use the same parameters for every start in \(H\). Discard draws
+adding an initial vertex or \(r\). This costs \(o(1)\) in
+weighted order by the vertex bound and bounded orders.
+Only polynomially many vertices matter. After the first step of
+each draw all positions are within a bounded number of steps
+from \(J\), which has order \(O(d)\). Thus we need systems only
+for the initial vertices and the possible ends among these
+positions, even if \(|H|\) is very large.
+
+Apply Lemma~\ref{walk:draw} with reserve density zero. On each
+path draw from the current end, always in \(H\), until we have
+added at least \(k-1\) vertices. The total drawn size is at most
+\(\ell(k+O(1))=2d+o(d)\), so we can obtain disjoint paths.
+Append \(r\) to each and keep the last \(k\) edges. This gives
+the forbidden spider.
+\end{proof}
+
+\section{How rarely can a walk visit one vertex?}\label{fixed:walk}
+\thispagestyle{frequent}
+
+We turn to the remaining possibility. If the construction of
+Section~\ref{fixed:occupation} cannot be used, a walk can be made
+to visit each specified vertex very rarely. We shall use this
+in Section~\ref{insert:section} to prove the following lemma.
+
+\begin{lemma}[Paths or a configuration]\label{extract:initial}
+Let \(k\to\infty\), \(\ell\ge3\) and \(d=\lceil k\ell/2\rceil\).
+In a nonempty oriented graph of minimum outdegree at least
+\(d-o(d)\), suppose configurations at some fixed positive
+tolerance are excluded. Then eventually there is a spider.
+\end{lemma}
+
+Suppose there is a counterexample sequence. Trim to
+\(d_*=d-o(d)\le d\) outgoing arcs per vertex. A state \(h\) is
+a history of \(k\) consecutive distinct vertices of a walk.
+Write \(x(h)\) for its last vertex. Move to any outneighbour
+of \(x(h)\) outside the entire history, then append it and drop
+the oldest vertex. Call these choices available. There are at least
+\(d_*-k\ge d/4\) choices since \(\ell\ge3\). Thus the state
+space is nonempty and every \(k+1\) successive vertices are
+distinct.
+
+Use stationary masses \(\pi_h\) on the states, scaled so that
+the vertex masses \(p_x=\sum_{h:\,x(h)=x}\pi_h\) have maximum
+one. Let \(m_h(y)\) be the probability from \(h\) of visiting
+\(y\) on one of the next \(b\) steps.
+
+\begin{lemma}\label{fixed:supply}
+For every fixed \(0<\varepsilon<1\) there is a fixed positive
+integer \(b\) such that eventually we can choose a stationary
+walk as above, with probability at most \(C/d\) for each next
+vertex, \(C=8\), such that
+\begin{equation}\label{fixed:rare}
+   \sum_h\pi_h\big(m_h(y)-\varepsilon b/d\big)_+\le d^{-100}
+                        \qquad\text{for every }y.
+\end{equation}
+\end{lemma}
+
+We need the bound only after averaging the excess over the
+starting histories. But we need it separately at each \(y\),
+since even the total mass of our stationary walk has no
+prescribed upper bound.
+
+\subsection{Giving less weight to isolated large masses}
+
+\begin{proof}[Proof of Lemma~\ref{fixed:supply}]
+Suppose we often have the chance to step to \(y\).
+We want each such opportunity to lead with appreciable
+probability to a vertex \(z\) of at least half the mass of
+\(y\). If the walk then quickly finds another opportunity,
+there will be very few possibilities for \(z\). Repeating
+this would give many steps from predecessors of \(y\) into a
+small set, as needed in Section~\ref{fixed:occupation}.
+
+Choose \(L>1\) with \(C/L<\varepsilon/4\).
+For trial masses \(p\) put \(a_y=\max\{p_y,d^{-120}\}\)
+and let \(g\) be zero up to \(1/2\), one from 1 onwards
+and linear between. For a state with available set \(\mathcal A\),
+give \(y\in\mathcal A\) weight between \(1/L\) and one,
+according to the sum
+\[
+                        \sum_{z\in\mathcal A} g(a_z/a_y).
+\]
+Use weight \(1/L\) up to \(d/32\), one from \(d/16\) onwards
+and interpolate linearly. At most \(d/16\) weights are reduced,
+since the sum counts every target of at least the mass of \(y\).
+At least \(d/4-d/16\) choices retain weight one. Thus after
+normalization each probability lies between \(c/d\) and \(C/d\),
+where \(c=1/L\). To make the trial masses stationary,
+map any probability law on states to its one-step update, using
+its last-vertex masses scaled to maximum one as \(p\). This is
+continuous on a finite simplex. Take a fixed point by Brouwer's
+theorem and rescale.
+
+We record two consequences of stationarity. First, for every vertex \(v\),
+\begin{equation}\label{fixed:predecessors}
+                      p(N^-(v))\le(d/c+k)p_v .
+\end{equation}
+Indeed, mass with \(v\) available there sends at least a \(c/d\)
+fraction to \(v\). Every other history there remembers \(v\),
+and all histories remembering it have mass at most \(kp_v\).
+
+Second, for each fixed \(0<\alpha\le1\) and any set \(A\)
+with \(\alpha d\le|A|\le d\), the total mass of histories
+missing fewer than \(\lambda\alpha d\) members of \(A\) is
+\(e^{-\Omega(d)}\), where \(\lambda=e^{-2C}/4\). To see this,
+observe the last \(k\) positions in stationarity. Count a
+history from its first visit to \(A\). Each possible first
+position has mass at most \(p(A)\le d\).
+
+From any state at that visit let \(B_j\) count the members of
+\(A\) still unseen after \(j\) further steps, starting with
+\(B_0=|A|-1\). The chance of a decrease is at most \(CB_j/d\).
+Thus \((1-C/d)^{-j}B_j\) is a submartingale with bounded
+increments through \(d\) steps, since \(B_j\le d\), it changes
+by at most one, and \((1-C/d)^{-d}\le e^{2C}\) eventually.
+Having \(B_j<\lambda\alpha d\) requires a downward deviation
+of order \(d\). Azuma's inequality gives probability
+\(e^{-\Omega(d)}\) at each specified horizon \(j\le d\).
+The factor \(kd\) for the initial visits preserves the estimate.
+
+\subsection{What many chances to visit one vertex imply}
+
+If no fixed \(b\) works in \eqref{fixed:rare}, take failures
+on successively later graphs with \(b\to\infty\) and \(b<k\).
+Fix a violating \(y\). Since \(\sum_h\pi_h m_h(y)=bp_y\),
+we have \(p_y\ge d^{-102}\). Start the walk with the stationary
+masses conditioned on \(m_h(y)>\varepsilon b/d\), an event of
+mass at least \(d^{-100}\). Its probability of visiting \(y\)
+in the next \(b\) steps exceeds \(\varepsilon b/d\).
+
+At a state where \(y\) is unavailable or has weight \(1/L\),
+the chance of moving to it is at most \(C/(Ld)\).
+Consequently the expected number of the first \(b\) steps
+taken from states offering \(y\) at higher weight is at least
+\(\varepsilon b/(2C)\). Such states have at least \(d/32\)
+available targets \(z\) with \(p_z\ge p_y/2\), by the definition
+of \(g\) and the lower bound on \(p_y\). Mark a step from
+such a state when it lands at one of these targets. The
+expected number of marks is at least \(\eta b\) for a fixed
+\(\eta>0\).
+
+Put \(B=N^-(y)\). For fixed \(m>4/\eta\) count marks followed
+by a return to \(B\) within \(m\) steps of landing, including
+an immediate return. Continue the walk beyond time \(b\) for
+this test. There are at most \(1+b/m\) marks without such a
+return on any trajectory, since every marked step starts in
+\(B\). Thus at least \(\eta b/2\) marks in expectation have
+the required return.
+
+Let \(D_{uv}=(C/d)\mathbf1_{\{u\to v\}}\). Starting at \(z\)
+with any history, the return probability is at most
+\[
+                    r_z=\sum_{j=0}^m(D^j\mathbf1_B)_z
+\]
+by the point bound on moves. By \eqref{fixed:predecessors},
+\(p(B)=O(dp_y)\) and \(pD\le C(1/c+1)p\).
+Hence \(\sum_zp_zr_z=O_m(dp_y)\). The set
+\[
+              U_0=\{z:p_z\ge p_y/2,\ r_z\ge\eta/4\}
+\]
+therefore has order \(O_{m,\eta}(d)\), independently of
+\(b\) and \(p_y\). Marks outside it account for at most
+\(\eta b/4\) returns in expectation. Thus among the first \(b\) steps at
+least \(\eta b/4\) in expectation go from \(B\) to \(U_0\).
+It matters that we kept track of the vertex before each mark.
+It can send directly to \(y\).
+
+\paragraph{Forgetting the history.}
+Let \(\nu_h\) be \(d/(Cb)\) times the expected number of visits
+to state \(h\) at times \(1,\ldots,b\) under this initial law.
+Project these weights and transitions to vertices by putting
+\[
+ w_x=\sum_{h:\,x(h)=x}\nu_h,\qquad
+ w_x Q(x,z)=\sum_{h:\,x(h)=x}\nu_h
+               \Pr_h(\text{next vertex is }z).
+\]
+At \(w_x=0\) use the uniform row on outgoing arcs. The entry
+bound gives \(Q(x,z)\le C/d\) and \(w_x\le1\) since time zero
+was omitted. Also \(w(V)=d/C\) and \(\|wQ-w\|_1\le 2d/(Cb)=o(d)\)
+by cancellation of the intermediate times. Moreover
+\[
+          \sum_{x\in B}w_xQ(x,U_0)
+                 \ge\frac d{Cb}(\eta b/4-1)=\Omega(d).
+\]
+Indeed the left side counts, with this scaling, moves from \(B\)
+into \(U_0\) at steps \(2,\ldots,b+1\). We lose at most the
+first mark.
+
+Finally \(\nu_h\le d^{101}\pi_h\), since we conditioned only
+the initial state, on mass at least \(d^{-100}\).
+Suppose a row has at least \(\alpha d\) bad arcs with
+\(Q(x,z)<c\lambda/(2d)\), for fixed \(\alpha>0\). Take
+\(A\) to be all their targets. Apart from exponentially small
+\(\nu\)-mass, each history at \(x\) leaves at least
+\(\lambda\alpha d\) of these targets available, by the
+second consequence of stationarity. More precisely, we may
+use \(|A|/d\) in place of \(\alpha\) in that estimate, since
+its deviation bound is uniform for \(|A|\ge\alpha d\). Thus
+\[
+       (w_x-e^{-\Omega(d)})c\lambda |A|/d
+             \le w_x Q(x,A)\le w_x c\lambda |A|/(2d).
+\]
+This forces \(w_x\le e^{-\Omega(d)}\). Hence for every fixed
+power threshold in Lemma~\ref{fixed:projection} there are only
+\(o(d)\) bad arcs per row above it. The lemma gives a spider
+rooted at \(y\), contradicting our assumption and proving \eqref{fixed:rare}.
+\end{proof}
+
+\section{Growing the legs backwards}\label{insert:section}
+\thispagestyle{fromvisits}
+
+We now complete the proof of Lemma~\ref{extract:initial}.
+In the assumed counterexample take the walk of Lemma~\ref{fixed:supply}
+with \(\varepsilon=10^{-6}\).
+Fix a vertex \(r\) of mass \(p_r=1\). We shall give the vertices
+\(100\ell\) colours and look for a path of length \(k\) to \(r\)
+in each colour. Even if only half the colours succeed on average,
+we can discard paths to remove intersections.
+
+The colour requirement will apply only on a set \(Y\) of limited
+size. This lets us sum a small error per vertex in a graph of
+arbitrary order. We first find a path for one colour, uniformly
+over the choice of \(Y\). Then we choose a random \(Y\) for each
+colour so that few pairs of paths meet off the root.
+
+\subsection{One colour}
+
+Fix \(Y\subseteq V(G)\) with \(|Y|\le 2\ell k^5\).
+Include each vertex in \(R\) independently with probability \(s\).
+A vertex is \emph{allowed} if it lies outside \(Y\) or belongs
+to \(R\). A path of length \(k\) to \(r\) is \emph{permitted}
+if all \(k\) vertices before \(r\) are allowed. The root itself
+is unrestricted. Let \(E\) be the event that a permitted path exists.
+
+\begin{lemma}\label{sample:one}
+For \(s_1=1/(100\ell)\) we have \(\Pr_{s_1}(E)\ge 1/2\)
+eventually, uniformly over the indicated sets \(Y\).
+\end{lemma}
+
+\begin{proof}
+To grow a leg, work backwards in blocks of \(b\) steps. The
+first block need only reach the root. Each further block must
+lead to a continuation that we already have. In either case
+we can make the block usable by adding its vertices to \(R\).
+We compare the gain from doing this with the gain from a small
+increase in the density \(s\).
+
+Write \(\mathbb E_s\) for expectation over the vertex trials
+and \(\mathbb E_h\) for expectation over the walk from state \(h\).
+Let \(X_i\) be the vertex after \(i\) steps. Recall that any
+\(k+1\) consecutive vertices are distinct, and take \(k>b\).
+Thus the visit probabilities of Lemma~\ref{fixed:supply} satisfy
+\[
+ m_h(y)=\sum_{i=1}^b\Pr_h(X_i=y)\le bC/d,\qquad
+ \sum_h\pi_h m_h(y)=bp_y\le b
+\]
+by the point bound and stationarity. Put \(s_0=s_1/2\).
+For \(s_0\le s\le s_1\)
+put \(w_y=\mathbf1_{\{y\in R\}}/s\) on \(Y\) and \(w_y=1\)
+elsewhere. Each weight has mean one, and \(sd\ge k/400\).
+
+\paragraph{Counting continuations.}
+Let \(n=\lceil k/b\rceil\). For \(0\le i\le n\) let \(f_{ih}\)
+indicate that from state \(h\) some continuation of the chain
+has its next \(j\) vertices all allowed and its very next
+vertex \(r\), for some \(ib\le j\le k-1\).
+There is no test on the current vertex. Define
+\[
+ H=10^5d,\quad W_i=\sum_h\pi_h f_{ih},\quad
+ G_i=\begin{cases}
+  1&\text{on }E,\\
+  1-\exp(-W_i/H)&\text{otherwise}.
+ \end{cases}
+\]
+The function \(G_i\) gives credit for having many possible
+continuations. Its value lies between zero and one even when
+the total mass of the chain is arbitrarily large. At the final
+level \(G_n=\mathbf1_E\). Write \(F_i(s)=\mathbb E_s G_i\).
+
+We compare a state with the whole collection by giving it value
+\[
+                   D_{ih}=G_i+(1-G_i)f_{ih}.
+\]
+It gets full credit if it has its own continuation or we have
+already finished a leg. Otherwise it gets the common value \(G_i\).
+All these functions are increasing in \(R\).
+
+\paragraph{What a block gains.}
+Run \(b\) steps from \(h\) and write \(B=\{X_1,\ldots,X_b\}\).
+For \(i\ge1\) let \(A_i\) be the total expected increase in
+\(D_{ih}\) when we add \(B\) to \(R\), that is,
+\[
+ A_i=\sum_h\pi_h\mathbb E_h\mathbb E_s
+                 [D_{ih}(R\cup B)-D_{ih}(R)] .
+\]
+For \(A_0\) count only blocks visiting \(r\), and add only
+the vertices strictly before that visit, excluding the starting
+vertex as always. We claim
+\begin{equation}\label{sample:gain}
+ \begin{aligned}
+ A_i&\ge H(F_{i-1}-F_i) &&(1\le i\le n),\\
+ A_0&\ge b(1-F_0-1/10)-d^{-100}.
+ \end{aligned}
+\end{equation}
+
+Fix \(R\) with no success. Give each block weight \(\pi_h\)
+times its probability. By stationarity, weight \(W_{i-1}\) ends
+at a state with a continuation at level \(i-1\). Adding the
+block allows us to follow it and then that continuation, since
+the end state records the needed history. Either we reach level
+\(i\), or the last \(k\) edges give a permitted path, by
+distinctness of every \(k+1\) consecutive vertices. At most
+\(W_i\) of this weight already had full credit. Thus we gain
+at least \((1-G_i)(W_{i-1}-W_i)\ge H(G_{i-1}-G_i)\) by concavity.
+
+At level zero the weight visiting \(r\) is \(bp_r=b\). By
+\eqref{fixed:rare}, at most \(\varepsilon b W_0/d+d^{-100}\)
+of it starts at states with \(f_{0h}=1\). All the rest gains
+\(1-G_0\) on insertion. Use \(W_0(1-G_0)\le H\) and
+\(\varepsilon H/d=1/10\). On success both lower bounds
+hold trivially. Averaging proves~\eqref{sample:gain}.
+
+\paragraph{What an insertion costs.}
+Here is why we use the exponential. Write
+\(\Delta_y Z=Z(R\cup\{y\})-Z(R)\), \(G_i^+=G_i(R\cup\{y\})\).
+Then
+\[
+ \Delta_y D_{ih}\le\Delta_y G_i+(1-G_i^+)\Delta_y f_{ih},
+ \qquad (1-G_i^+)\Delta_y W_i\le H\Delta_y G_i .
+\]
+The first inequality follows by expanding the product. In the
+second, the factor is evaluated \emph{after} insertion. The left
+side vanishes if we have succeeded, and otherwise
+\(e^x-1\ge x\) with \(x=\Delta_y W_i/H\) gives the bound.
+Using~\eqref{fixed:rare} on the individual changes, we get
+\begin{equation}\label{sample:onevertex}
+ \sum_h\pi_h m_h(y)\Delta_y D_{ih}
+ \le b(1+\varepsilon H/d)\Delta_y G_i+d^{-100}.
+\end{equation}
+
+We must also account for other vertices already inserted from
+the same block. Telescope from the last to the first.
+For a fixed block, just before inserting \(X_j\), the sample
+on \(Y\) has its original law conditioned on containing the
+later insertions there. Each such vertex contributes its
+indicator divided by \(s\) to the conditioning factor.
+Let \(J_{hy}\) denote the resulting coefficient of
+\(\Delta_y D_{ih}\) after averaging over the walk. Thus for
+full blocks
+\[
+ J_{hy}=\mathbb E_h\sum_{j=1}^b
+            \mathbf1_{\{X_j=y\}}\prod_{t=j+1}^b w_{X_t}.
+\]
+At level zero sum instead over \(j<u\le b\), also requiring
+\(X_u=r\) and ending the product at \(u-1\). In both cases
+\[
+                A_i=\sum_{y\in Y}\mathbb E_s
+                     \sum_h\pi_h J_{hy}\Delta_y D_{ih}.
+\]
+
+The order of insertion leaves a forward product after the visit
+to \(y\). With \(\kappa_i=1\) for \(i\ge1\) and
+\(\kappa_0=bC/d\) we claim, for some fixed \(\eta>0\),
+\begin{equation}\label{sample:insert}
+     \mathbb E_s(J_{hy}/\kappa_i-2m_h(y))_+
+                       \le m_h(y)e^{-\eta k}.
+\end{equation}
+
+For \(0\le j\le b\) put \(V_j(g)=\mathbb E_g\prod_{i=1}^j w_{X_i}\)
+and let \(a=2^{1/b}>1\). In \(V_1(g)\), grouping transitions
+by their target vertex gives independent summands in
+\([0,C/(sd)]\) of total mean one. For \(u\ge0\),
+\[
+ \Pr_s(V_1(g)>a+u)\le
+ \exp\!\left[-(sd/C)\big((a+u)\log a-a+1\big)\right].
+\]
+Indeed for \(t=(sd/C)\log a\), convexity gives
+\(e^{tx}\le 1+(a-1)xsd/C\) on \([0,C/(sd)]\). Multiplying
+the expectations bounds \(\mathbb E_s e^{t V_1(g)}\) by
+\(e^{(a-1)sd/C}\), so Markov's inequality applies.
+Integration gives
+\(\mathbb E_s(V_1(g)-a)_+\le e^{-\Omega(k)}\).
+
+Write \(P\) for the transition matrix on states.
+Starting with \(V_0=1\), conditioning on the first step gives
+\[
+ (V_j(g)-a^j)_+
+ \le a^{j-1}(V_1(g)-a)_+
+   +\sum_{g'}P(g,g') w_{x(g')}(V_{j-1}(g')-a^{j-1})_+ .
+\]
+The trial at \(x(g')\) is independent of \(V_{j-1}(g')\),
+since the walk cannot revisit that vertex in the next \(b\)
+steps. Thus by induction
+\(\mathbb E_s(V_j(g)-a^j)_+\le e^{-\Omega(k)}\)
+for all \(j\le b\).
+
+Condition on the state at each visit to \(y\) at time \(j\).
+For a full block the remaining product averages to \(V_{b-j}\)
+at that state. For an arrival at the root at time \(u>j\),
+bound the probability of the last step by \(C/d\). This leaves
+at most \((C/d)V_{u-j-1}\). There are at most \(b\) choices of
+\(u\), explaining the factor \(\kappa_0\). Since \(a^b=2\) and
+the visit probabilities sum to \(m_h(y)\), this proves
+\eqref{sample:insert}.
+
+\paragraph{Adding the gains.}
+Replace \(J_{hy}/\kappa_i\) by its upper estimate in
+\(A_i/\kappa_i\). Since \(0\le\Delta_y D_{ih}\le1\) and
+\(\sum_h\pi_h m_h(y)\le b\), the error is at most
+\(|Y|b e^{-\eta k}\). By~\eqref{sample:onevertex} it follows that
+\[
+       A_i/\kappa_i
+         \le 2b(1+\varepsilon H/d) F_i'(s)+o(d/k)
+         \le 3b F_i'(s)+o(d/k).
+\]
+Indeed \(|Y|\le4dk^4\), so even after adding
+\(2|Y|d^{-100}\) the error is \(o(d/k)\), uniformly in \(i,s\).
+Differentiating the finite product law gives
+\(\sum_{y\in Y}\mathbb E_s\Delta_y G_i=(1-s)F_i'(s)\).
+The derivative forces each trial from zero to one, whereas
+our insertion acts only on a zero.
+
+Divide the two bounds in~\eqref{sample:gain} by \(H\) and \(b\)
+respectively and add. The successive differences cancel, giving
+\[
+ 1-F_n(s)\le \frac1{10}+\frac{3bC}{d}F_0'(s)
+                 +\frac{3b}{H}\sum_{i=1}^n F_i'(s)+o(1).
+\]
+Average on \([s_0,s_1]\). Each \(F_i\) increases by at most
+one, and the final failure probability is at most its average.
+Hence
+\[
+ \Pr_{s_1}(E^c)\le\frac1{10}
+     +200\ell\left(\frac{3bC}{d}+\frac{3bn}{H}\right)+o(1)
+      \le \frac1{10}+\frac{1200}{10^5}+o(1)<\frac12,
+\]
+since \(bn=k+O(b)\).
+\end{proof}
+
+\subsection{Which vertices need a colour?}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{extract:initial}]
+Fix a rule choosing one permitted path whenever possible,
+returning nothing on failure. We want every frequently used
+vertex off \(r\) to be in \(Y\). The choice of \(Y\) itself
+affects which vertices the rule uses, so we randomize this choice.
+
+Put \(a_0=1/(\ell k^4)\). Given a vector \(z\ge0\) with
+\(\sum_y z_y\le k\), include each \(y\) in \(Y\) independently
+with probability zero up to \(z_y=a_0/2\), one from \(z_y=a_0\)
+onwards, interpolating linearly. At most \(2k/a_0=2\ell k^5\)
+vertices are eligible. Independently sample \(R\) at density
+\(s_1\). Map \(z\) to the probabilities of using each vertex
+before the root in the chosen path. The graph is finite and a
+path uses \(k\) vertices before the root, so this is a continuous
+map of the given compact convex set to itself. Take a fixed
+point by Brouwer's theorem.
+
+Give each vertex independently one of \(100\ell\) equiprobable
+colours. For each colour sample its own \(Y\) independently at
+the fixed point and apply the rule with \(R\) its colour set.
+The expected number of paths is at least \(50\ell\) by
+Lemma~\ref{sample:one}. They cannot meet off the root where
+\(z_y\ge a_0\). Elsewhere we need a bound on the dependence
+between two colours, since use of a vertex by the rule need
+not be increasing in the colour set.
+
+\paragraph{Two colours.}
+Write \(s=s_1\), \(p=1+3\sqrt s<4/3\).
+For the sets \(R_1,R_2\) of two different colours and functions
+\(f,g\) with values in \([0,1]\), we claim
+\begin{equation}\label{sample:pair}
+ \mathbb E[f(R_1)g(R_2)]\le
+       (\mathbb E f(R_1)\,\mathbb E g(R_2))^{1/p}.
+\end{equation}
+At one vertex let \(I,J\) be the mutually exclusive colour
+indicators. We show \(\mathbb E[u(I)v(J)]\le\|u\|_p\|v\|_p\)
+for nonnegative functions, using the marginal laws for the norms.
+Normalize both means to one, omitting zero functions.
+If \(A=u(1)-u(0)\) and \(B=v(1)-v(0)\), the product mean
+is \(1-s^2 AB\). Each norm is at least one, so by symmetry
+we need only consider \(A>0>B\).
+
+Taylor's inequality at one for \(x^p\), followed by the tangent
+bound at one for \(x^{2/p}\), gives
+\[
+ \|u\|_p^2\ge 1+(p-1)
+   \mathbb E\big[(u-1)^2\max(1,u)^{p-2}\big].
+\]
+Indeed the second derivative of \(x^p\) between one and \(x>0\)
+is at least \(p(p-1)\max(1,x)^{p-2}\), and continuity includes
+zero. Keep only the contribution at indicator one in each norm.
+Using \(u(1)=1+(1-s)A\le1/s\), \(v(1)\le1\) and
+\(\sqrt{(1+x^2)(1+y^2)}\ge1+xy\), we obtain
+\[
+ \|u\|_p\|v\|_p
+ \ge 1+(p-1)(1-s)^2s^{\,2-p/2}|AB|\ge 1+s^2|AB|,
+\]
+since \((p-1)(1-s)^2=3\sqrt s(1-s)^2\ge s^{p/2}\).
+Apply the norm bound in the last coordinate conditional on
+the others. The resulting norms depend only on their own
+remaining coordinates, so induction gives the norm bound on
+the whole product. Now \(f^p\le f\) and \(g^p\le g\)
+give~\eqref{sample:pair}.
+
+\paragraph{Discarding intersections.}
+For a vertex \(y\) off the root take \(f,g\) to be the conditional
+probabilities of using \(y\) given the respective colour sets.
+Both have mean \(z_y\), and the choices of \(Y\) are independent
+given the colours. By~\eqref{sample:pair} the expected number
+of pairwise intersections counted at vertices off \(r\) is at most
+\[
+ \binom{100\ell}{2}\sum_{z_y<a_0} z_y^{2/p}
+ \le \binom{100\ell}{2} k a_0^{2/p-1}=o(\ell).
+\]
+Indeed \(2/p-1>1/2\), and \(\ell^{2-2/p}\) stays bounded since
+\(p-1=O(\ell^{-1/2})\). Discarding at most one path per
+intersection leaves at least \(\ell\) paths in some outcome.
+These form the forbidden spider at \(r\), a contradiction.
+\end{proof}
+
+\section{Choosing a region}\label{grow:section}
+\thispagestyle{regionstart}
+
+The support of a configuration may fall short of the order needed
+for the spider. Paths entering it can supply the missing vertices.
+We will choose a configuration and a region around it where the
+entering paths also pay for the loss in outdegree caused by
+working locally.
+
+\begin{proposition}\label{grow:main}
+There is no sequence of nonempty oriented graphs of minimum
+outdegree at least \(d=\lceil k\ell/2\rceil\) without the spider
+in which \(k\to\infty\) and \(\ell\ge2\).
+\end{proposition}
+
+\subsection{What we need to assemble the legs}\label{dense:prelude}
+
+Throughout the argument \(k\to\infty\) and \(\ell\ge2\), so
+\(\ell=o(d)\). Configurations are as in Definition~\ref{def:config},
+with errors \(o(d)\) unless a tolerance is specified. A path
+\emph{entering} a set stops at its first vertex there, the
+\emph{contact}. Disjointness includes contacts.
+
+\begin{proposition}[Many entering paths]\label{dense:many}
+Suppose at least \(\varepsilon\ell\) disjoint paths enter the
+support \(H\) of a configuration, each with \(\lfloor k/8\rfloor\)
+or more vertices before contact, for some fixed \(\varepsilon>0\).
+If at most one contact lies in each pair, the host contains the spider.
+\end{proposition}
+
+With fewer entering paths we may need to leave the support
+and come back. A fixed gap in the outdegree outside \(H\)
+will force these returns. We will control the outdegree loss
+at every vertex of the region \(V_0\), with a second estimate
+on a set \(W\) from which we count arcs to find missing vertices.
+
+\begin{proposition}[Assembly in a region]\label{dense:local}
+Let \(V_0\) contain the support \(H\) of a configuration.
+The extra partners \(J\setminus X\) may lie anywhere.
+Assume \(a/d\to\alpha>0\) or \(A=\varnothing\).
+Put
+\[
+ W=\begin{cases}
+     \{v\in V_0:d^-_A(v)\ge a/20\} &\text{if } a/d\to\alpha>0,\\
+     X &\text{if } A=\varnothing.
+   \end{cases}
+\]
+Suppose \(m_0=o(\ell)\) disjoint paths enter \(V_0\), each with
+at least \(\lfloor k/8\rfloor\) vertices before contact.
+Put \(\sigma=km_0\). For \(v\in V_0\) define its deficit
+\(e_v=\max\{0,d-d^+_{V_0}(v)\}\).
+The host contains the spider if for some fixed \(\xi>0\)
+\begin{align}
+ \delta^+(G[Y])&<(1-\xi)d
+          \qquad(\varnothing\ne Y\subseteq V_0\setminus H),\label{dense:gap}\\
+ \max_{v\in V_0} e_v&=o(\ell),\qquad
+ \sum_{v\in W}e_v=o(d\sigma).\label{dense:deficits}
+\end{align}
+When \(m_0=0\) we require zero deficits and interpret all errors
+\(o(\sigma)\) and \(o(d\sigma)\) as zero.
+\end{proposition}
+
+Sections~\ref{dense:sec} and~\ref{dense:pairs} prove these assembly
+results. We may discard \(o(d)\) vertices of \(A\) and \(o(d)\)
+whole pairs before testing~\eqref{dense:deficits}. This preserves
+the configuration with the same \(J\), and preserves the gap
+\eqref{dense:gap} with \(\xi\) halved, taking \(0<\xi<1\).
+Indeed, from any set violating the new gap, removing the discarded
+vertices leaves a nonempty set violating the old one.
+In particular we can discard \(A\) if \(a=o(d)\).
+
+\subsection{Separating the supports}
+
+Suppose Proposition~\ref{grow:main} fails. Trim to \(d\) outgoing
+arcs per vertex and take a sink strong component \(G\). Put
+\(Q=\lceil4\ell\log(2k)\rceil=o(d)\).
+For each integer \(n\ge200\) choose a successively later graph
+with a configuration at tolerance \(1/n\), requiring for
+\(\ell\ge3\) that every nonempty induced subgraph of minimum
+outdegree at least \(d-Q\) also have one. For fixed \(n\),
+infinitely many failures with \(\ell=2\) would contradict
+Proposition~\ref{two:result} on \(G\). For \(\ell\ge3\) the
+failing subgraphs would contradict Lemma~\ref{extract:initial}.
+
+\paragraph{Where to start entering paths.}
+Put \(t=\max\{1,\lfloor10^{-3}\ell\rfloor\}\) and
+\(h_0=\lfloor k/8\rfloor\). Partition a nonempty set into units,
+each a single vertex or a directed pair. Call the set a
+\emph{source} if we can prescribe up to \(t\) vertices in
+distinct units as ends of disjoint paths of order \(h_0\)
+there. Fix the partition.
+
+A sufficient condition is that each unit start receive from at
+least \(0.13d\) unit ends. Protect the prescribed units and extend
+backwards. At the second vertex of a pair use its own first vertex.
+At a unit start choose an incoming end from a fresh unit. Under
+this degree condition we may forbid \(o(d)\) vertices away from
+the prescribed units and, when \(\ell\to\infty\), ask for paths
+of order \(k\).
+Indeed each used or protected unit already contains a path vertex.
+Thus at most the total order requested plus \(o(d)\) units are
+excluded at each free choice. For \(t=1\) and order \(h_0\)
+this is at most \(d/8+o(d)\), and for
+\(t=\lfloor10^{-3}\ell\rfloor\) even \(kt\le0.002d\).
+
+Every configuration at tolerance at most \(1/200\) supplies
+such a source inside \(H\). Take \(A\) in singleton units if
+\(a\ge0.27d\), since \(a/2-d/200\ge0.13d\).
+Otherwise \(b>0.86d\) and each partner misses
+at most \(b-d+a+d/200\le a/2+0.0075d<0.15d\) labels.
+Discard pairs whose labels receive from fewer than \(b/2\)
+partners. Each costs at least \(b/2\) missing arcs, so fewer
+than \(0.30d\) pairs are lost. Each remaining label receives
+from at least \(b/2-0.30d>0.13d\) remaining partners.
+If \(a=o(d)\) and the tolerance tends to zero, the same count
+loses only \(o(d)\) pairs.
+
+\paragraph{Choosing the family.}
+Choose a maximal family of configurations at tolerance \(1/n\)
+with disjoint supports \(H_i\). It is nonempty. Choose sources
+\(S_i\subseteq H_i\) by the preceding construction. Off all
+supports choose a maximal disjoint family of additional sources.
+Every nonempty set avoiding the supports and additional sources
+has minimum internal outdegree below \((1-\xi)d\) for some
+fixed \(\xi>0\). Otherwise on a subsequence such sets have
+minimum internal outdegree at least \(d-o(d)\).
+For \(\ell\ge3\), Lemma~\ref{extract:initial} at tolerance
+\(1/200\) gives another source. For \(\ell=2\), closing a longest
+path in such a set from its end to its earliest target gives a
+cycle of order at least \(d/2\). This cycle in singleton units
+is a source since \(t=1\).
+
+\paragraph{Paths between supports.}
+Let \(O_i\) be the union of all sources except \(S_i\), and \(q_i\)
+the maximum number of disjoint paths from \(O_i\) to \(H_i\).
+For \(H_i\subseteq Y\subseteq V(G)\setminus O_i\) we can obtain
+\(\min\{t,\lceil q_i/4\rceil\}\) disjoint paths entering \(Y\)
+with \(h_0\) vertices before contact and at most one contact per
+pair of \(H_i\). Stop a maximum family at first entry to \(Y\),
+starting each at its last visit to \(O_i\) before entry.
+Keep at most one start per unit and then at most one contact per
+pair of \(H_i\), losing at most half each time. Take the desired
+number and prepend the paths in the sources, identifying their
+ends with the selected starts. The portions after these starts
+avoid \(O_i\), so the paths remain disjoint.
+Trim to \(h_0\) vertices before contact. With \(Y=H_i\),
+Proposition~\ref{dense:many} gives \(\max_i q_i=o(\ell)\)
+since \(t\ge10^{-3}\ell/2\).
+
+By the directed vertex form of Menger's theorem choose a cut
+\(C_i\) of size \(q_i\) meeting every path from \(O_i\) to \(H_i\).
+We allow cuts to contain endpoints and count paths of order one.
+This form follows by splitting each vertex into an entrance and
+exit with an arc of capacity one between them. Give all other
+arcs, including connections to a new source and sink, capacity
+greater than the graph order and apply integral max-flow min-cut.
+
+Put \(C=\bigcup_i C_i\). If \(C\) is empty, strong connectivity
+forces \(O_i=\varnothing\). There is just one support and the
+fixed gap holds off it. Take \(V_0=V(G)\), \(m_0=0\) with all
+deficits zero. Pass to a limit of \(a/d\) and discard \(A\)
+if the limit is zero. Proposition~\ref{dense:local} gives the
+spider. Thus assume \(C\ne\varnothing\). Now
+\(1\le\max_i q_i=o(\ell)\), so \(\ell\to\infty\).
+
+\subsection{Counting exits from the regions}
+
+In \(G-C\) let \(U\) consist of the vertices unable to reach any
+surviving support. Put \(F=U\cup C\). Let \(R_i\) consist of
+the vertices outside \(F\) reachable from \(S_i\setminus C\)
+in \(G-C\). Each reaches a support, necessarily \(H_i\), since
+a path to any other \(H_j\) would bypass \(C_j\).
+Hence the \(R_i\) are disjoint, \(R_i\) misses \(O_i\) and every
+other support, and all arcs leaving \(R_i\) go to \(F\).
+In particular the fixed gap holds on \(R_i\setminus H_i\).
+
+All targets from \(U\) lie in \(F\). Order \(F\) starting with
+\(C\), repeatedly appending a vertex with fewer than \(d-Q\)
+targets in the remaining \(U\). Such a vertex exists by the choice
+of graph, since a configuration there could be added to the family.
+Thus each vertex of \(U\) has at least \(Q\) earlier targets.
+
+Give \(v\in R_i\) weight \(w(v)=\min\{\ell,d^+_F(v)\}\).
+Let \(L_i\) be the largest total weight of the ends of disjoint
+paths of order \(k\) in \(R_i\), allowing the empty family.
+
+\begin{lemma}\label{grow:descending}
+We have \(\sum_i L_i\le4\ell|C|\).
+\end{lemma}
+
+\begin{proof}
+Take maximizing families simultaneously, possible since the
+regions are disjoint. Each end \(v\) can ask for \(w(v)\) distinct
+targets in \(F\). We let each vertex in \(C\) serve at most one path.
+We will show that continuing through \(U\), however large it is,
+costs only a bounded factor. The key is to allow a path to split
+into two copies. After \(k\) new vertices a copy can leave the
+entire parent path behind and split again.
+
+\paragraph{Allocating vertices.}
+Process the vertices of \(F\) from last to first. Each active
+request carries a path of order \(k\) and a list of unprocessed
+targets of its end. Initially each chosen path with \(w(v)>0\)
+makes one request with any \(w(v)\) targets. At a vertex on one
+or more lists grant it to one of the requests, by a rule given
+below. Retire that request, remove the vertex from every other
+list and drop requests with empty lists. Skip a vertex on no list.
+
+Append the granted vertex to the winning path, dropping its first
+vertex to keep order \(k\). A grant in \(C\) scores one and ends
+the request. For a grant in \(U\) proceed as follows.
+\begin{itemize}
+\item On the first grant to an initial request, immediately split
+the resulting path into two copies. Each copy is to add \(k\)
+new vertices.
+\item On a grant to a copy, count one more new vertex. At the
+\(k\)-th, split the resulting path into two fresh copies with
+the same task. Until then continue with the single updated copy.
+\end{itemize}
+Every copy just created or updated requests \(Q\) earlier targets
+of its new end. All of them are still unprocessed.
+
+Active paths are disjoint except that two copies of the same
+parent may share vertices of that parent. Indeed, each granted
+vertex is new and goes to just one request. When an initial path splits,
+it is disjoint from all others. When a copy splits, it has added \(k\) vertices of its own, so it too is disjoint from
+all other active paths. Consequently fewer than \(2\ell\) requests
+can compete for a vertex. Otherwise keep at most one from each
+pair of copies to obtain \(\ell\) disjoint paths. Appending the
+contested vertex gives the spider, since that vertex is still
+unused and each path has order \(k\).
+
+\paragraph{Deciding which request wins.}
+Give the requests values so that a grant offsets the loss of
+one target from every competing list. Put
+\[
+ r=1-\frac1{2\ell},\qquad \eta=1-r^Q .
+\]
+Then \(r^Q\le(2k)^{-2}\), so \(2\eta^k\ge2(1-kr^Q)\ge1\).
+Give a request with \(u\) targets left the value
+\[
+ c(1-r^u),\qquad
+ c=\begin{cases}
+  1 &\text{for an initial request},\\
+  \eta^{j-1} &\text{for a copy needing \(j\) more vertices}.
+ \end{cases}
+\]
+The total value includes one for every grant already made in \(C\).
+
+A winning request returns at least \(c\). Indeed, a score is worth
+one and two fresh copies are worth \(2\eta^k\ge1\). If a copy
+continues without splitting, it had \(j>1\) and its new value
+is \(\eta^{j-2}(1-r^Q)=c\). Now for each competing request put
+\(D=cr^{u-1}\). Losing the target would cost \((1-r)D\), including
+when the list becomes empty. Winning gives at least \(D\) more
+than losing. Grant the vertex to a request with largest \(D\).
+Since fewer than \(2\ell\) compete and \(1-r=1/(2\ell)\), this
+covers all the losses, including the winner's. Thus the total
+value never decreases.
+
+Initially each end \(v\) contributes at least \(w(v)/(4\ell)\),
+since \(1-r^w\ge w(1-r)r^\ell\) for \(0\le w\le\ell\) and
+\(r^\ell\ge1/2\). At the end no requests remain and the score
+is at most \(|C|\). This proves the bound.
+\end{proof}
+
+By Lemma~\ref{grow:descending} the total exit weight is at most
+\(4\ell|C|\). The supports are disjoint and \(|C|\le\sum_i q_i\).
+Adding
+\(|C\cap H_i|\) to \(L_i/\ell\) and summing, we can therefore
+choose \(i\) with \(q_i>0\) and
+\begin{equation}\label{grow:sum}
+                 |C\cap H_i|+L_i/\ell\le5q_i.
+\end{equation}
+We will use the same maximum twice. A family ending at vertices
+with many exits must be small, so a small cut can separate
+these vertices from our source. On \(W\) we can prescribe
+many ends at once, giving the required sum of deficits.
+
+\subsection{The deficit estimates}
+
+Fix this index, writing \(R,S,H,q\) for \(R_i,S_i,H_i,q_i\).
+Remove \(C\) from \(S\), dropping whole pairs hit by \(C\)
+in a paired source, to get \(S^\circ\subseteq R\).
+Only \(O(q)\) vertices are lost. Set
+\(m_0=\lceil q/4\rceil\), \(\sigma=km_0\). Put
+\[
+             P=\left\lceil\ell/\sqrt{k}+\sqrt{q\ell}\right\rceil,
+             \qquad q=o(P),\quad P=o(\ell).
+\]
+We will cut off vertices with at least \(P\) targets in \(F\)
+at a cost of \(O(q\ell/P)\) vertices. The two terms in \(P\)
+make this cost small compared with both \(\sigma\) and \(\ell\).
+
+Take a maximum family of disjoint paths in \(R\) from \(S^\circ\)
+to vertices with at least \(P\) targets in \(F\).
+Start each at its last visit to \(S^\circ\) and keep at least half
+with at most one start per unit. Write \(T\) for the remaining ends.
+Choose up to \(t\) of these paths. We can trim them or extend
+them backwards in \(S^\circ\) to have order \(k\). Only \(O(q)=o(d)\)
+vertices of the original source are forbidden, and all vertices
+after the starts avoid \(S^\circ\). Therefore
+\[
+                 P\min\{t,|T|\}\le L_i\le5q\ell.
+\]
+Since \(Pt>5q\ell\), we have \(|T|\le5q\ell/P\).
+By Menger's theorem a cut \(Z\) of at most \(10q\ell/P\) vertices
+meets every path of the original kind. Thus
+\(|Z|=O(q\sqrt{k})\) and \(|Z|=O(\sqrt{q\ell})\), giving
+\(|Z|=o(\sigma)\) and \(|Z|=o(\ell)\).
+
+Let \(V_0\) be the vertices reachable from \(S^\circ\setminus Z\)
+in \(R\setminus Z\). All targets from \(V_0\) lie in
+\(V_0\cup Z\cup F\), and each vertex of \(V_0\) has fewer than
+\(P\) targets in \(F\). Thus
+\[
+                e_v\le |Z|+d_F^+(v)=o(\ell)\qquad(v\in V_0).
+\]
+
+\paragraph{The support inside \(V_0\).}
+Pass to a limit \(\alpha\) of \(a/d\). If \(\alpha>0\), the
+part of \(A\) surviving \(C\cup Z\) has both minimum degrees
+at least \(a/2-o(d)\), so is strongly connected. Otherwise
+distinct source and sink components would each have order
+at least \(a-o(d)\) by orientation. We reach it from
+\(S^\circ\setminus Z\), either directly in \(A\) or from a surviving
+partner, which hits at least \(d-b-o(d)=a/2-o(d)\) vertices of \(A\).
+We then reach every surviving label and its partner if present.
+These routes in \(H\) avoiding \(C\cup Z\) stay in \(R\setminus Z\),
+since each vertex already lies in a support. Retain the surviving
+\(A\) and intact pairs.
+
+If \(\alpha=0\), retain just the intact source pairs in \(S^\circ\)
+avoiding \(Z\), numbering \(d+o(d)\). In both cases the retained
+support lies in \(V_0\), and the fixed gap transfers to it as in
+Section~\ref{dense:prelude}.
+
+\paragraph{Entering paths.}
+Use the construction between supports with \(Y=V_0\cup H\)
+for the original \(H\), disjoint from \(O_i\).
+It supplies \(m_0\) paths since \(q=o(\ell)\). At a contact outside
+\(V_0\) in \(B\), append its partner, which cannot be another
+contact. Every end still outside \(V_0\) now lies in \(A\) or \(X\).
+It has \(\Omega(d)\) targets in the retained \(A\) if \(\alpha>0\),
+or among the retained labels otherwise. Choose distinct ones
+avoiding all contacts and appended vertices, only \(O(q)\)
+exclusions. The paths thus enter \(V_0\) as required.
+
+\paragraph{The sum of deficits.}
+Use \(A,B,X\) now for the retained sets. We have \(|W|\le20d\).
+Indeed if \(\alpha>0\), then \(|W|a/20\le e(A,W)\le ad\)
+in the trimmed graph, and otherwise \(W=X\).
+Fix \(0<\gamma<10^{-3}\), also taking \(\gamma<\alpha/100\) if
+\(\alpha>0\). Any subset of \(W\) of size at most
+\(t'=\lfloor\gamma\ell\rfloor\) admits disjoint paths of order
+\(k\) ending there in \(V_0\). For \(A=\varnothing\), use the
+paired source construction on distinct surviving pairs.
+Otherwise extend backwards through \(A\), protecting every end.
+There are at least \(a/20\) choices initially and \(a/2-o(d)\)
+thereafter, against at most \(kt'\le2\gamma d\) exclusions.
+
+Take the \(t'\) vertices of \(W\) with most targets in \(F\),
+or all of \(W\) if smaller. Their total number of arcs into
+\(F\) is at most \(L_i\), since each has fewer than \(P\le\ell\)
+such targets. By averaging and~\eqref{grow:sum},
+\[
+ \sum_{v\in W}e_v\le20d|Z|+e(W,F)
+             \le20d|Z|+(20d/t')L_i
+             =o(d\sigma),
+\]
+since the second term is \(O_\gamma(dq)\).
+Proposition~\ref{dense:local} now gives the contradiction
+proving Proposition~\ref{grow:main}.
+
+\section{Filling the legs}\label{dense:sec}
+
+We prove Propositions~\ref{dense:many} and~\ref{dense:local}.
+The task is to start the legs so that a supply of interchangeable
+vertices or pairs suffices to finish them. We first explain how to
+spend this reserve. We then build the initial paths, using single
+vertices in the reserve when \(a/d\to\alpha>0\) and pairs when
+\(a=o(d)\).
+
+\subsection{Finishing the paths}
+
+A \emph{unit} is a vertex or a directed pair. On disjoint units put
+an arc \(I\to J\) between distinct units if the end of \(I\) sends
+to the start of \(J\). This gives a \emph{transition graph}, which
+may have opposite arcs for pairs. A path in it expands to a path
+in the host.
+
+\begin{lemma}\label{dense:fill}
+Fix a root \(r\), a reserve of \(M=\Omega(d)\) units of common
+order \(h\in\{1,2\}\) and \(\ell\) initial paths, possibly empty,
+of orders \(t_i\). All these objects are disjoint. Suppose the
+transition graph has a spanning oriented subgraph with both minimum
+degrees at least \(0.44M\). Each nonempty path ends with arcs to
+the starts of \(\Omega(d)\) units, and \(r\) receives from the ends
+of \(\Omega(d)\) units.
+
+The paths can be completed to a spider at \(r\) if for some
+fixed \(c>0\)
+\[
+ t_i\le (1-c)k,\qquad t_i\equiv k\pmod h,\qquad
+ k\ell\le\sum_i t_i+hM=k\ell+o(d).
+\]
+\end{lemma}
+
+\begin{proof}
+We use Zhou and Yan~\cite[Corollary~1.1]{zy} for one pair.
+In a sufficiently large oriented graph of order \(s\) with both
+minimum degrees at least \((3s+4)/8\), a Hamilton path exists
+from any prescribed vertex to any other prescribed vertex.
+We will partition the reserve so that this theorem applies on
+each part and we still have choices for both ends.
+
+For path \(i\) we need \(s_i=(k-t_i)/h\) units, between
+\(ck/2\) and \(k\). Discard the \(M-\sum_i s_i=o(d)\) surplus
+units. Both minimum degrees in the oriented subgraph are still
+at least \(0.43\) times the remaining order. Allow as first units
+those able to follow the initial path, or all units for an empty
+path. Allow as last units those able to precede \(r\). Both sets
+have proportions bounded away from zero since \(M=O(d)\).
+
+A union bound for all \(\ell\) parts at once could fail. Instead
+split the indices into halves as equal in number as possible and
+divide the units according to the two totals required. Repeat
+down to single indices. In a pool of \(N\) units both child sizes
+are at least \(cN/6\). Track both neighbourhoods of each current
+unit and both allowed sets of each current index, all restricted
+to this pool. A uniform split changes every proportion in either
+child by at most \(N^{-1/4}\) with positive probability. Indeed
+there are at most \(4N\) sets and Hoeffding's inequality for
+sampling without replacement bounds each failure probability
+by \(2\exp(-c\sqrt N/3)\). Fix a successful split at each step.
+Errors along a branch sum to \(O_c(k^{-1/4})\), since sizes grow
+geometrically going back from a leaf of size at least \(ck/2\).
+
+Each final part retains positive proportions of both allowed sets
+and both minimum degrees exceed \(0.4s_i>(3s_i+4)/8\) eventually.
+Choose distinct allowed ends and take the Hamilton path between
+them. Expand its units after the initial path and append \(r\).
+There are exactly \(t_i+hs_i=k\) vertices before \(r\), with
+disjointness across parts.
+\end{proof}
+
+We will also use the lemma when both minimum degrees of the
+transition graph are \((1-o(1))M\). Keep unopposed arcs and choose
+one direction of each opposite pair independently and uniformly.
+Every expected degree exceeds \(0.45M\) eventually. By Hoeffding
+the probability that any degree falls below \(0.44M\) is at most
+\(2M\exp(-2(0.01)^2M)=o(1)\).
+
+\subsection{Reserving single vertices}
+
+Assume \(a/d\to\alpha>0\). A partner missing \(p\) labels has
+extra targets in \(A\), since
+\begin{equation}\label{dense:misses}
+      d_A^+(x_y)\ge d-b+p-o(d)=a/2+p-o(d).
+\end{equation}
+This will let us put the pairs into paths without spending too
+much of \(A\).
+
+\begin{lemma}\label{dense:join}
+Suppose we have mutually disjoint objects of three kinds.
+\begin{itemize}
+\item All but \(o(d)\) vertices of \(A\) are free.
+\item All but \(o(d)\) pairs are available intact.
+\item There are \(o(d)\) additional paths, each of order \(o(k)\).
+Each end has \(\Omega(d)\) targets among the free vertices.
+Each start has \(\Omega(d)\) predecessors there except for at
+most \(\ell\) designated starts.
+\end{itemize}
+If their total order is at least \(k\ell+1\) and equals
+\(k\ell+o(d)\), there is a spider.
+\end{lemma}
+
+\begin{proof}
+Reserve \(\lfloor a/4\rfloor\) free vertices as \(R\).
+We may ensure that every free vertex has both degrees at least
+\(|R|/2-o(d)\) into \(R\) and the specified endpoint neighbourhoods
+meet \(R\) in \(\Omega(d)\) vertices. Require the latter also
+for predecessors of available labels and targets of available
+partners, using~\eqref{dense:misses}. A uniform sample works by
+Hoeffding, since each proportion deviates by more than \(d^{-1/4}\)
+with probability at most \(2\exp(-2|R|/\sqrt d)\) and there are
+\(O(d)\) sets.
+
+Group the available pairs into paths. Start a new group every
+\(\lfloor\sqrt k\rfloor\) pairs until exhausted. Within a group
+continue from each partner to an unused label it hits.
+If none is hit and \(p>0\) labels remain, plan to insert a free
+vertex outside \(R\) before a chosen unused label. There are at
+least \(a/4+p-o(d)\) candidates by~\eqref{dense:misses} and the
+label's indegree from \(A\). The values of \(p\) at insertions
+are distinct. Assign these vertices in increasing order of \(p\),
+so at most \(p-1\) candidates have been used at each step.
+This gives \(o(d)\) paths of order \(o(k)\).
+
+Cover the remaining free vertices outside \(R\) in the same
+size range. Each vertex of \(A\) has at most \(\Delta=o(d)\)
+nonneighbours there. Choose \(j\to\infty\) with \(j=o(k)\)
+and \(j(\Delta+1)=o(d)\). While at least \(j(\Delta+1)\)
+vertices remain, greedily choose \(j\) pairwise adjacent ones,
+each choice ruling out at most \(\Delta+1\) vertices. Cover the
+tournament by one path, inserting each vertex before its first
+outneighbour or at the end if none. Remove this path and repeat,
+using singletons for the final \(o(d)\) vertices.
+
+We now have \(o(d)\) paths outside \(R\). Charge each its order
+plus four, allowing up to four reserve vertices for a connection.
+Put paths with designated starts first in separate lists among
+\(\ell\) lists and add each remaining path to a list of least
+current charge. By considering its last addition, each list has
+charge at most the overall mean plus the largest single charge,
+hence at most
+\[
+     k-|R|/\ell+o(k)\le k-\alpha k/16,
+     \qquad |R|/\ell=(\alpha/8+o(1))k .
+\]
+
+Take \(r\in R\) as root. To join consecutive paths choose
+distinct fresh vertices \(u,v\) in \(R\setminus\{r\}\) that can
+follow the first path and precede the second, respectively.
+All but \(o(d)\) vertices of \(R\) remain fresh throughout.
+Among them the outneighbours \(P\) of \(u\) and inneighbours
+\(Q\) of \(v\) each number at least \(0.45|R|\).
+A common member gives a three-vertex connection. If disjoint,
+there is an arc from \(P\) to \(Q\), giving a four-vertex
+connection. Otherwise the average outdegree on \(P\) in \(R\)
+would be at most
+\((|P|-1)/2+|R|-|P|-|Q|\le0.325|R|\).
+
+Apply Lemma~\ref{dense:fill} with these initial paths and the
+unused vertices of \(R\setminus\{r\}\) as single units. The
+charge bounds the orders, all required neighbourhoods still
+have linear size, and the total order off the root is unchanged
+by the joins.
+\end{proof}
+
+We will sometimes need a small part of a leg long enough to cover
+a given error. For any \(\eta=o(1)\), \(\eta\ge0\), we may choose
+integers \(L\to\infty\) with \(L=o(k)\) and \(\eta=o(L/k)\),
+for instance by rounding \(k\sqrt{1/k+\eta}\) down. We can
+also require \(L\) even.
+
+\subsection{Finding the missing vertices}
+
+\begin{proof}[Proof of Proposition~\ref{dense:local} for \(\alpha>0\)]
+By Lemma~\ref{partners} we can choose all partners after using
+any \(o(d)\) vertices outside \(A\cup B\). Thus even a member
+of \(X\) used on a path counts as an extra vertex. We find
+short paths providing these gains and then return to \(A\cup B\).
+
+\paragraph{Counting gains.}
+Set aside the \(m_0\) entering paths. Remove their contacts from
+\(V_0\), leaving \(V'\). Write \(A',B'\) for the restrictions
+to \(V'\), of orders \(a',b'\), and \(E=V'\setminus(A'\cup B')\).
+We aim to make up
+\[
+             s=\max\{0,2d+1-a'-2b'\}=o(d).
+\]
+We claim there are disjoint paths of order one or two in \(A'\cup E\),
+each starting with at least \(a/10\) predecessors in \(A'\) and
+ending in \(E\), that use \(G_0\) vertices of \(E\) with
+\(s-o(\sigma)\le G_0\le s\).
+
+Put \(C=\{v\in E:d^-_{A'}(v)\ge a/10\}\).
+If \(|C|\ge s\), take \(s\) singletons there. Otherwise take a
+matching from \(U=A'\cup C\) to \(E\setminus C\) and use the
+unmatched members of \(C\) as singletons. Every tail in \(A'\)
+has the required indegree. We need a matching of size at least
+\(s-|C|-o(\sigma)\), which we can truncate at \(s-|C|\).
+
+By Hall's theorem the maximum size is the minimum over
+\(T\subseteq U\) of \(j+|N(T)|\), where \(j=|U\setminus T|\)
+and \(N(T)\) is the set of targets of \(T\) in \(E\setminus C\).
+Indeed, one can add dummy targets adjacent to all tails to cover
+the maximum deficiency. It suffices to consider \(j<s-|C|\),
+so \(t=|T|=a+o(d)\). Since \(U\subseteq W\), the total loss of
+outdegree on \(T\) in \(V'\) is at most
+\(\sum_{v\in T}e_v+tm_0=o(d\sigma)\).
+As in Lemma~\ref{partners}, at most
+\(t(b'+j)+\binom t2\) arcs from \(T\) can stay in \(B'\cup U\).
+Hence at least
+\[
+       t\bigl(d-b'-j-(t-1)/2\bigr)-o(d\sigma)
+       =t(s-|C|-j)/2-o(d\sigma)
+\]
+go to \(N(T)\). Each target receives at most
+\(a/10+|C|\le t/2\) such arcs, so \(j+|N(T)|\ge s-|C|-o(\sigma)\).
+This proves the claim with zero error for \(m_0=0\).
+
+\paragraph{Returning to the support.}
+After any \(o(d)\) deletions in \(V_0\), every survivor can
+reach the remaining \(A\). Otherwise the set reachable from a
+failing vertex has minimum internal outdegree at least \(d-o(d)\)
+by~\eqref{dense:deficits}. It misses \(A\), hence \(X\)
+by~\eqref{dense:misses}, and contains only \(o(d)\) labels since
+their partners must be deleted. Removing these labels contradicts
+\eqref{dense:gap}.
+
+Choose \(L\) as above for \(\eta=s/d+(s-G_0)/\sigma\), taking
+the ratio as zero for \(\sigma=0\). Thus \(s/L=o(\ell)\) and
+\(s-G_0=o(Lm_0)\), with zero loss if \(m_0=0\).
+Extend the entering paths first and then the paths from the claim.
+In each step follow a simple return path in \(V_0\) from the
+current end, stopping at the first vertex of \(A\cup B\), possibly
+the end itself. Forbid all other unprocessed paths, earlier vertices
+of the current path and all retained paths. Also keep every
+original entering contact forbidden to all other paths, even if
+later discarded. This costs at most \(m_0\) vertices.
+
+For an entering path keep the last \(L\) vertices before the new
+contact and the contact itself, designating the start. These
+\(L\) vertices lie outside \(A\cup B\). On a path from the claim
+the vertices of \(E\) now form a single interval just before the
+new contact, since the return avoids all original contacts.
+Keep the whole path if the interval has at most \(L\) vertices.
+Otherwise retain the last \(L\) vertices of \(E\) and the
+contact, designating the new start. Either choice keeps at least
+the promised gain. Stop as soon as the paths from the claim
+together gain at least \(G_0\) vertices of \(E\).
+
+These paths use at most \(G_0+L\) vertices of \(E\) and at most
+two vertices of \(A\cup B\) per path. There were at most \(G_0\)
+short paths, and entering paths retain \(m_0(L+1)=o(d)\) vertices
+altogether. Thus only \(o(d)\) vertices of \(V_0\) were forbidden
+at any return. There are at most \(m_0+\lceil G_0/L\rceil\le\ell\)
+designated starts, since \(m_0+G_0/L=o(\ell)\).
+
+Assign partners now, forbidding every retained path vertex.
+Append the assigned partner at each label end and use the other
+labels with their partners as pairs. These choices still
+satisfy~\eqref{dense:misses}. All but \(o(d)\) vertices of \(A\)
+and all but \(o(d)\) pairs are free. The paths have order at most
+\(L+3\), each end has \(\Omega(d)\) free targets and each
+undesignated start has \(\Omega(d)\) free predecessors.
+Counting each label with its partner and all gains separately,
+the total is \(k\ell+o(d)\) and at least
+\[
+       a'+2b'+G_0+Lm_0\ge2d+1-(s-G_0)+Lm_0\ge2d+1.
+\]
+Apply Lemma~\ref{dense:join}.
+\end{proof}
+
+\section{Assembling the legs from pairs}\label{dense:pairs}
+\thispagestyle{bothreserves}
+
+Here \(a=o(d)\), \(b=d+o(d)\), and every member of \(J\)
+sends to all but \(o(d)\) labels. Call a label \emph{reliable}
+if it receives from at least \(b-\epsilon_d d\) partners in \(X\).
+Choose \(\epsilon_d\to0\) slowly enough that the number \(b_0\)
+of unreliable labels is \(o(d)\), by summing the \(o(d^2)\)
+missing arcs.
+
+Put \(Y=J\setminus X\). Any \(t\) reliable labels send at least
+\(t(t/2-o(d))\) arcs to \(Y\) by Lemma~\ref{partners}, since
+each sends to only \(o(d)\) members of \(X\) by orientation.
+Each member of \(Y\) receives from only \(o(d)\) labels. Taking
+all reliable labels shows that \(|Y|/d\to\infty\).
+
+\subsection{Starting the legs with the correct parity}
+
+Suppose we have \(m\le\ell\) disjoint initial paths of total
+order \(T\), each of order \(o(k)\) congruent to \(k\) modulo two.
+Reserve a set \(R\) of \(d+o(d)\) reliable labels in disjoint
+pairs with partners in \(J\), disjoint from the paths and changing
+only \(o(d)\) original partners. Each path end must send to
+\(\Omega(d)\) members of \(R\). Put \(\pi=k\bmod2\).
+It suffices that
+\begin{equation}\label{dense:invariant}
+               T+(\ell-m)\pi+2|R|\ge2d+2 .
+\end{equation}
+Indeed, for odd \(k\) start each remaining leg at a different
+unused member of \(Y\). Choose \(r\in R\) as root and discard
+its partner. The other pairs give \(M=|R|-1\) units. Every
+reliable label receives from all but \(o(d)\) unit ends, and
+every unit end sends to all but \(o(d)\) labels. Thus the
+transition graph has both minimum degrees \((1-o(1))M\).
+The total off the root is \(k\ell+o(d)\) and at least \(2d\),
+so Lemma~\ref{dense:fill} applies.
+
+\begin{proof}[Proof of Proposition~\ref{dense:many}]
+Allow both cases here, passing to a limit \(\alpha\) of \(a/d\).
+Put \(\Delta=1+\ell+|2d-a-2b|\), adding \(b_0+a\) if \(\alpha=0\).
+Thus \(\Delta=o(d)\). Choose \(L\to\infty\) with \(L=o(k)\)
+and \(\Delta/d=o(L/k)\) as in Section~\ref{dense:sec}.
+Use \(\lceil10\Delta/L\rceil\) entering paths, which are available
+since \(\Delta/L=o(\ell)\) and at least \(\varepsilon\ell\)
+are given. Retain \(L\) vertices before each contact. Append
+the partner at every label contact. The paths stay disjoint by
+the contact restriction and have total order \(O(\Delta+L)=o(d)\).
+
+When \(\alpha>0\), keep the remaining vertices of \(A\) and
+untouched pairs, designating all path starts. Each path gains
+at least \(L-1\) vertices beyond the support, losing at most
+the label of a contacted partner. The total reaches \(k\ell+1\)
+and the ends have linearly many free targets by the degrees
+in \(A\) and~\eqref{dense:misses}.
+Apply Lemma~\ref{dense:join}.
+
+When \(\alpha=0\), drop the first vertex of each path of the
+wrong parity. Each retains at least \(L\) vertices and ends
+in \(A\) or \(X\), hitting all but \(o(d)\) labels. Take all
+untouched reliable pairs. Then \(|R|\ge b-\ell-b_0\) and
+\(T+2|R|\ge10\Delta+2b-2\ell-2b_0\ge2d+2\).
+This proves~\eqref{dense:invariant}.
+\end{proof}
+
+\subsection{An initial supply of vertices}
+
+It remains to prove Proposition~\ref{dense:local} for
+\(A=\varnothing\). We first reserve labels only. The directed
+path bound on the remaining graph will give initial paths of
+the required total order. These paths may use partners of
+reserved labels. In the last step we will replace such partners
+or lengthen the paths to pay for any missing pairs.
+
+We need to leave out enough labels to absorb the errors, but few
+enough that the paths we construct still use only \(o(d)\) vertices.
+Choose an integer \(z\to\infty\) with \(z=o(d)\) such that
+\[
+        \ell+\sigma+|b-d|+b_0=o(z)
+\]
+and both the error in the coefficient \(t/2-o(d)\) for arcs
+to \(Y\) and the maximum indegree from \(B\) in \(Y\) are
+\(o(z)\). This is possible since all these quantities are \(o(d)\),
+by taking the geometric mean of \(d\) and their sum plus one
+and rounding up. Choose \(Z\subset B\) of size \(z\) including
+all unreliable labels and all labels sending to fewer than \(z/4\)
+members of \(Y\). The estimate for \(t\) reliable labels bounds
+the number prescribed by \(z/2+o(z)\).
+
+\begin{lemma}\label{dense:exact}
+We can reserve all but \(o(z)\) labels of \(B\setminus Z\)
+as \(D\) and find \(m\le\ell\) disjoint paths avoiding \(D\).
+Each has order \(o(k)\) congruent to \(k\) modulo two and ends
+with arcs to \(\Omega(d)\) members of \(D\). Their total order
+\(N=2z+o(z)\) satisfies
+\[
+                 N+(\ell-m)\pi+2|D|\ge2d+2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(W_0\) be the set of contacts of the \(m_0\) entering paths.
+Put
+\[
+ D=B\setminus(Z\cup W_0),\qquad c=d-|D|=z+o(z),\qquad
+ U=V_0\setminus(D\cup W_0).
+\]
+Two losses have different remedies. A loss of \(o(\sigma)\) can
+be covered by the entering paths. To cover a loss of \(o(\ell)\)
+we can afford to start a few more paths.
+
+Put \(h=\max_{v\in V_0} e_v=o(\ell)\) and
+\[
+ p=m_0+\left\lceil\frac2d\sum_{x\in X} e_x\right\rceil=o(\sigma).
+\]
+Here \(\sigma\ge k\) when positive and \(p=0\) otherwise.
+By~\eqref{dense:deficits} the minimum outdegree on \(U\) is at
+least \(g=c-p-h=z+o(z)>0\). Moreover at least \(d/2-o(d)\)
+partners of labels in \(D\) lie in \(U\) and have deficit at most
+\(p-m_0\), by the sum in the definition of \(p\). Each has
+at least \(c+1-p\) targets in \(U\), since it misses its own label.
+Linearly many such partners remain unused throughout a construction
+on \(O(z)\) vertices.
+
+\paragraph{The extra vertex for even lengths.}
+Take a path of order \(2g+1\) in \(U\) by Lemma~\ref{lem:path}.
+For odd \(k\) keep it. For even \(k\) we will cover \(2(c-p)+2\)
+vertices by at most \(2h+2\) disjoint paths of even order.
+
+First reach \(2g+2\). If an unused partner as above hits an
+uncovered vertex of \(U\), take that edge as a second path and
+drop the first vertex of the old path. Otherwise a partner hits
+an odd position, having more than \(g\) targets on the path.
+Split before it and prepend the partner to the odd suffix.
+Keep the even prefix if nonempty.
+
+While the even paths cover \(2s<2(c-p)+2\) vertices, add an edge
+from such an unused partner to an uncovered vertex in \(U\) if
+possible. Otherwise each such partner hits at least \(c+1-p\ge s+1\)
+positions on the paths. Group each path into consecutive pairs.
+Every such partner hits both members of some pair, and there are
+more partners than the \(s\) pairs. Take two hitting both members
+of the same pair. Split just before each of these two positions.
+Prepend one partner to the singleton and the other to the odd
+suffix, keeping the even prefix if nonempty. This gains two
+vertices at a cost of at most two paths. Exactly \(h\) gains
+suffice after the first step.
+
+\paragraph{Dividing the paths among the legs.}
+Choose even \(L\to\infty\) with \(L=o(k)\) and
+\(z/d+p/\sigma=o(L/k)\), taking the second ratio as zero
+if \(\sigma=0\). Then \(z/L=o(\ell)\). When \(m_0>0\),
+\(p/(Lm_0)=(p/\sigma)(k/L)=o(1)\).
+Keep the last \(L\) vertices of each entering path including
+its contact. These paths avoid \(U\). Our total order before
+trimming is
+\[
+          N_0=2(c-p)+2+Lm_0-\pi(1+2h)=2z+o(z).
+\]
+Subdivide every path into pieces of order \(L\) and any nonempty
+remainder. The number \(m\) of resulting paths satisfies
+\[
+       m+h\le 2-\pi+3h+m_0+N_0/L=2-\pi+o(\ell).
+\]
+Thus \(m\le\ell\), and \(2(m+h)\le\ell\) for odd \(k\), using
+integrality when \(\ell=2\).
+
+For odd \(k\) exactly one piece is odd. Drop the first vertex
+of each even piece in this case. All paths now have the desired
+parity and are nonempty. Their total \(N=N_0-\pi(m-1)\) satisfies
+\[
+       N+(\ell-m)\pi=2c+2+Lm_0-2p+\pi(\ell-2m-2h)\ge2c+2 ,
+\]
+since \(Lm_0\) covers \(2p\), with both terms zero when \(m_0=0\).
+
+\paragraph{Making the ends usable.}
+After deleting \(o(d)\) vertices from \(V_0\setminus D\), every
+survivor can reach in the remainder a vertex sending to at least
+\(\xi d/3\) members of \(D\), taking \(0<\xi<1\).
+Otherwise the set reachable from a failing vertex has minimum
+internal outdegree at least \(d-\xi d/3-o(d)\). It misses \(X\),
+whose members hit almost all of \(D\). Removing its \(o(d)\)
+remaining labels contradicts~\eqref{dense:gap}.
+
+For each path in turn forbid all current path vertices in
+\(V_0\) except its end. These number at most \(N=o(d)\).
+Extend from that end in \(V_0\setminus D\) to a vertex sending
+to at least \(\xi d/3\) members of \(D\). Retain just the final
+segment of the previous order. This preserves disjointness and
+every order, completing the proof.
+\end{proof}
+
+\subsection{Replacing a missing pair inside a path}
+
+\begin{proof}[Conclusion of Proposition~\ref{dense:local} for \(A=\varnothing\)]
+Take \(D\) and the paths of Lemma~\ref{dense:exact}. Write \(P\)
+for their union. We will give each missing pair two new vertices
+on a single path. Whole pairs borrowed from the reserve to connect
+them will simply move from one side of the count to the other.
+
+\paragraph{One matching.}
+Put \(g_*=1+\max_{x\in Y}d^-_B(x)=o(z)\).
+Let \(M_*\) consist of the reliable labels sending to at least
+\(g_*\) members of \(Y\setminus P\). Only \(o(z)\) labels are lost.
+Indeed, if \(t\) reliable labels fail this test then
+\[
+         t(t/2-o(z))\le g_*(t+N)
+\]
+by counting their arcs to \(Y\) off and on \(P\). Since \(N=O(z)\)
+and \(g_*=o(z)\), this gives \(t=o(z)\). There are also \(o(z)\)
+unreliable labels. Every subset of \(M_*\) has at least its size
+in targets in \(Y\setminus P\), since each target receives fewer
+than \(g_*\) arcs from \(B\). By Hall's theorem match all \(q\in M_*\)
+to distinct targets \(f(q)\) there.
+
+Take \(R\subseteq M_*\setminus P\) of size
+\(\min\{|D|,|M_*\setminus P|\}\) containing \(D\cap M_*\).
+For \(q\in R\) keep \(x_q\) if off \(P\), otherwise use \(f(q)\).
+This changes only \(o(d)\) partners since \(N=o(d)\).
+Put \(s=|D|-|R|=o(z)\). If \(s>0\), take \(s\) labels
+\(y\in D\setminus M_*\), possible since \(R\) contains \(D\cap M_*\).
+Each such \(y\) has at least \(z/4-g_*\) targets in \(Y\cap P\).
+It also hits all but \(o(d)\) labels. Indeed it hits only \(o(d)\)
+original partners by reliability and at most \(N+g_*=o(d)\)
+members of \(Y\), yet has \(d-o(d)\) targets in \(B\cup J\).
+
+\paragraph{A place for each insertion.}
+Suppose \(s>0\). For each chosen \(y\) we want a distinct path
+arc \(q\to v\) with \(q\in M_*\) such that either \(v\in M_*\)
+or \(v\in Y\) and \(y\to v\).
+Both \(|M_*\cap P|\) and \(|P\setminus M_*|\) equal \(z+o(z)\),
+since \(R=M_*\setminus P\) and \(N=2z+o(z)\).
+If \(u\) path arcs have both ends in \(M_*\), at least
+\(|M_*\cap P|-m-u\) arcs go from \(M_*\) to positions outside
+it. Thus at most \(u+m+o(z)\) positions outside \(M_*\) lack a
+predecessor in \(M_*\). Counting the \(u\) arcs as well, each
+\(y\) has at least
+\[
+           u+(z/4-g_*)-(u+m+o(z))=z/4-o(z)
+\]
+choices. This suffices to select distinct arcs greedily.
+
+\paragraph{The insertion.}
+Replace the selected arc \(q\to v\) by the indicated path,
+where brackets denote fresh original pairs taken from \(R\).
+\[
+\begin{array}{ll}
+ q\to f(q)\to [w\to x_w]\to y\to v
+       &\text{if }v\in Y,\\[2pt]
+ q\to f(q)\to [w\to x_w]\to y\to [w'\to x_{w'}]\to v
+       &\text{if }v\in M_* .
+\end{array}
+\]
+The vertex before each bracket sends to almost all labels and
+the vertex after it is reliable. Only \(o(d)\) of the original
+pairs have been changed, omitted or borrowed, so fresh choices
+exist. The matched vertices \(f(q)\) avoid all reserved pairs
+since \(q\in P\), \(f\) is injective and \(Y\cap X=\varnothing\).
+The chosen labels \(y\) avoid both \(P\) and \(R\). Thus all
+insertions are disjoint internally, even at consecutive arcs.
+No initial path changes its end or parity, and each order grows
+by a factor of at most seven, so remains \(o(k)\).
+
+Make no insertions when \(s=0\). Write \(R'\) for the labels
+still reserved and \(T\) for the new total path order. Each
+insertion adds \(f(q)\) and \(y\) beyond the borrowed pairs, so
+\[
+     T+(\ell-m)\pi+2|R'|
+       = N+(\ell-m)\pi+2|R|+2s
+       = N+(\ell-m)\pi+2|D|\ge 2d+2 .
+\]
+Every end still hits \(\Omega(d)\) members of \(R'\) because
+\(|D\setminus R'|=o(d)\). Thus~\eqref{dense:invariant} completes
+the proof.
+\end{proof}
+
+\paragraph{The count at equality.}
+Recall the example in the introduction. Reserving one pair for
+the root can leave us two vertices short, even with exactly
+\(d\) pairs to begin with. The last display shows where we have
+found those two vertices. In the even case the path bound gives
+\(2g+1\) vertices. The first extension gives one more. The next
+\(h\) gains of two bring the total to \(2(c-p)+2\), and the
+entering paths, when needed, pay for \(2p\).
+In the odd case a leg can start at a
+single vertex. The inequality \(2(m+h)\le\ell\) ensures enough
+of these starts even after adjusting the parities of the pieces.
+Finally an insertion spends whole pairs to connect its two
+new vertices. Its net gain is exactly two, independent of how
+many pairs the connection uses. This is why the last estimate
+survives the change of partners without a rounding error.
+
+\clearpage
+\appendix
+\section{The directed path bound}\label{app:path}
+
+We give the part of the argument needed here from our preprint
+\emph{Equality in Thomass\'e's directed path bound}~\cite{equality}.
+The proof is independent of the spider arguments. In this appendix
+\(d\) is an arbitrary degree parameter, and \(k\) will denote the
+order of a cycle.
+
+\begin{proof}[Proof of Lemma~\ref{lem:path}]
+Take a counterexample \(G\) of minimum order over all \(d\).
+Write \(N\) for the maximum path order, so \(N\le2d\).
+The graph has at least \(2d+1\) vertices by orientation and
+the degree sum. On every nonempty proper induced subgraph we
+may use the lemma at any nonnegative minimum outdegree bound.
+
+\subsection*{Admitting cycles}
+
+A packing consists of one nonempty path and any number of pairwise
+disjoint cycles disjoint from it. Its order counts all vertices.
+A path \emph{enters} a vertex if its end sends an arc there.
+Fix a vertex outside a longest path. For the next selection
+only add that singleton to the list of cycles. Admit cycles as
+residual pieces of a packing in decreasing order of size, with
+arbitrary tie breaks. Initially the maximum packing order is
+\(N\). By the last admission the singleton can stand beside
+the longest path. Let \(K\), of order \(k\), be the first
+admission allowing a packing larger than \(N\). From now on
+only cycles admitted \emph{before} \(K\) are allowed. These
+are genuine cycles and include every cycle longer than \(k\).
+All packings now have order at most \(N\), but removing \(K\)
+from a packing that needed it leaves more than \(N-k\) vertices
+packed off \(K\). A traversal of a singleton uses its one vertex.
+
+Our aim is to find two disjoint regions in which path orders
+have a common upper bound \(x\), but the minimum outdegrees
+sum to at least \(x\). Induction would then give a contradiction.
+The next claim will keep paths from one region from entering
+certain vertices marked by the other. This lets us account for
+lost outdegrees in both regions together.
+
+\begin{claim}\label{path:entrance}
+Suppose every vertex of \(A\) starts a path of order \(k\) in
+\(A\), and \(B>N-k\). Let \(S\) be an inclusion-maximal set off
+\(A\) partitionable into allowed cycles and leaving some path
+of order \(B-|S|>0\) off \(A\cup S\). For any such path \(Y\)
+mark its vertices and the targets of its end on \(S\).
+A path \(T\) of order at least \(k\) outside \(S\cup Y\) cannot
+enter a marked vertex if \(T\subseteq A\) or if \(B\) bounds
+all packings off \(A\).
+\end{claim}
+
+\begin{proof}
+Suppose \(T\) enters a mark \(s\). If \(s\in S\), open its
+cycle at \(s\). If \(s\in Y\), take the suffix from \(s\) as
+packing path beside \(S\). In either case the packing covers
+a set \(F\supseteq S\) and its path starts at \(s\).
+The unused prefix of \(Y\), of order \(B-|F|\), enters \(s\).
+It is nonempty since prepending \(T\) gives \(|F|\le N-k<B\).
+Denote this prefix again by \(Y\).
+
+\paragraph{Two ways into the same packing.}
+Write \(P\) for the path on the packed set \(F\), with the
+remaining vertices of \(F\) on cycles. We can put either \(Y\)
+or \(T\) before \(P\). Throughout the argument we maintain
+\[
+ \begin{array}{lll}
+    YP &\text{beside the cycles off } A, & |F|+|Y|=B,\\
+    TP &\text{beside the same cycles in } G, & |F|+|T|\le N .
+ \end{array}
+\]
+The first packing will exclude extensions and the second keeps
+\(Y\) nonempty. We vary \(P\) and its companion cycles while
+keeping the first vertex \(s\) of \(P\) fixed.
+
+From the end of the packing path, an arc to a residual cycle
+opens that cycle and adds it to the path. An arc to a vertex
+on the path other than \(s\) cuts off its suffix if the resulting
+cycle is allowed. Either rotation makes the predecessor of the
+target the new end. Keep \(s,T\) fixed. Whenever rotations permit
+an extension outside \(A,F,Y,T\), append that vertex and drop
+the first vertex of \(Y\). Prepending \(T\) always gives
+\(|F|\le N-k<B\), so the remaining \(Y\) still enters \(s\).
+
+When no further extension is possible, no reachable end can
+enter \(A\), since prepending \(Y\) and continuing in \(A\)
+would cover \(B+k>N\). A target on \(T\setminus A\) is
+impossible under the bound off \(A\), since prepending \(Y\)
+then covers \(B+1\) with that target. Thus any exterior target
+lies on \(Y\). For a suffix \(H\) starting at such a target,
+prepend \(T\) and append \(H\) to get
+\(|H|\le z=N-k-|F|\). If the packing path closed through
+\(H\) into an allowed cycle, the residual cycles would complete
+a partition of \(F\cup H\supsetneq S\), leaving an unused
+prefix of \(Y\) of order \(B-|F\cup H|>0\).
+This contradicts maximality of \(S\).
+
+\paragraph{Counting the remaining targets.}
+Let \(R\) consist of all ends reachable by rotations on this
+final \(F\). Artificially close the packing path to \(s\) to
+make the successors a permutation. The successor set \(Q\)
+of \(R\) stays fixed, since a rotation exchanges successors of
+two reachable ends. Put \(r=|R|=|Q|\), \(j=|R\cap Q|\) and
+\(w=|F\setminus(R\cup Q)|\).
+
+Fix a reached path \(P\) ending at \(v\). Every target outside
+\(Q\) closes a forbidden suffix of \(YP\). Indeed \(s\in Q\)
+by the artificial closure. Any target in \(F\setminus Q\)
+has predecessor outside \(R\). So it cannot lie on a residual
+cycle, since opening the cycle would make this predecessor
+reachable. On \(P\) it cannot close an allowed cycle, for the
+same reason. The targets on \(Y\) were handled above.
+
+If there are \(b>0\) such targets, then \(k\ge3\).
+They lie among at most \(k-2\) consecutive positions, for
+suffixes of orders three to \(k\). The targets and their
+immediate successors occupy at most \(k-1\) positions together.
+An overlap is an adjacent pair of targets. Its first vertex,
+if on \(F\), lies outside \(R\cup Q\), since its successor
+is outside \(Q\). At most \(z\) first vertices lie on \(Y\).
+Hence \(2b\le k-1+w+z\), also for \(b=0\).
+
+Some reachable end has at most \(r-j/2\) targets in \(Q\).
+If \(j=0\) this is immediate. Otherwise average the internal
+outdegrees in \(R\cap Q\) and add at most \(r-j\) other targets.
+The degree at this end gives
+\[
+       2d\le 2r-j+k-1+w+z=N-1,
+\]
+since \(2r-j+w=|F|\). This contradicts \(N\le2d\).
+\end{proof}
+
+\subsection*{Two regions with complementary degree bounds}
+
+Choose a maximum packing off \(K\) with as many vertices as
+possible on its cycles. Their union \(S\) and remaining path
+\(Y\) qualify for Claim~\ref{path:entrance} with \(A=K\)
+and \(B=|S|+|Y|>N-k\). Put \(n=|S|\), let \(w\) end \(Y\),
+and let \(U\) consist of the vertices reachable from \(K\)
+off \(S\). Traversing \(K\) and following a connector to
+its first mark would violate the claim. Thus \(U\) misses
+\(Y\), and \(w\) misses the set \(M\) of exterior targets
+of \(U\), all of which lie on \(S\).
+
+The targets of \(w\) off \(S\) lie on \(Y\), since a fresh
+target increases \(B\) and entry into \(K\) exceeds \(N\).
+There are fewer than \(k\) such targets. Otherwise the earliest
+closes a suffix longer than \(k\), which could join \(S\)
+with the unused prefix as witness. If the prefix were empty,
+the new union could stand beside a traversal of \(K\).
+Consequently \(d\le n-|M|+k-1\). Every vertex of \(U\)
+has internal outdegree at least
+\[
+         a=d-|M|\ge 2d-n-k+1\ge N-n-k\ge0,
+\]
+where a traversal of \(K\) beside \(S\) gives the last bound.
+A sink component of \(U\) disjoint from \(K\) would allow a
+route through \(K\) to its first vertex, then a maximal path
+inside that component on at least \(N-n-k+1\) vertices.
+This exceeds \(N\) beside \(S\). Hence \(U\) is strong.
+
+\clearpage
+\paragraph{Finding the second region.}
+We now use the other hypothesis on \(T\) in the claim. We can
+insist that \(T\) lie in \(U\), so we can set the required
+packing order off \(U\) at \(N-k+1\). This allows us to test
+every path of a given order in the part still unaccounted for.
+
+Use the claim with \(A=U\), where every vertex can reach and
+traverse \(K\), and \(B=N-k+1\). The old union qualifies by
+truncating \(Y\). Extend it to an inclusion-maximal eligible
+union \(E\). Write \(x=N-|E|\ge k\), \(q=x-k+1\), and
+\(W=G-(U\cup E)\). Any \(q\)-vertex path in \(W\) serves
+as the new \(Y\), since \(q+|E|=B\). If its end hits
+\(v\in M\subseteq E\), this marks \(v\). Traverse \(K\)
+and take a shortest connector in \(U\) from \(K\) to
+a predecessor of \(v\), giving the forbidden \(T\). Thus the end misses \(M\) and also \(U\),
+since a continuation through \(K\) exceeds \(N\) beside \(E\).
+It therefore has at least \(b=d-|E\setminus M|\) targets in \(W\).
+
+Every path off \(E\) has order at most \(x\). Induction in
+\(U\) gives \(2a+1\le x\), and
+\[
+                  a+b=2d-|E|\ge x,\qquad
+                  b\ge a\ge q-1 .
+\]
+For the last inequality use \(a\ge N-n-k\) and
+\(|E|\ge |S|=n\).
+Find a nonempty set \(V\) closed under successors in \(W\)
+whose vertices all end \(q\)-vertex paths there. For \(q=1\)
+take \(W\). Otherwise extend a \(q\)-vertex path maximally.
+Its end still ends such a path, so its earliest target closes
+a cycle of order at least \(b+1\ge q\). Take all vertices
+reachable from that cycle in \(W\), using a traversal and a
+shortest connector, then taking a suffix.
+
+Induction in \(V\) now gives \(2b+1\le x\). Together the two
+inductive bounds imply \(a+b\le x-1\), a contradiction.
+\end{proof}
+
+\bigskip
+\section*{Research context}
+\fancyhead[L]{\small\color{ink}A\quad The directed path bound and references}
+This paper is an outcome of research at Altifina Discovery Lab.
+Its framework coordinates AI agents in a shared research workspace,
+where they develop proofs, prepare exposition, run computational
+tests and conduct separate internal reviews under human guidance.
+The proofs, exposition and internal checks for this paper used
+OpenAI GPT-6. Earlier work on the path argument in
+Appendix~\ref{app:path} also involved Anthropic Claude, whose
+version is unrecorded. The argument has not yet been reviewed by
+an independent human specialist.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{short}
+F.~Folz,
+\href{https://github.com/Altifina-Dev/giant-spider-lean/releases/tag/v0.1.0}
+{Minimum outdegree and giant spiders}, manuscript and Lean
+formalization, release v0.1.0 (2026).
+
+\bibitem{equality}
+F.~Folz, \emph{Equality in Thomass\'e's directed path bound},
+preprint, 27 November 2026.
+
+\bibitem{hons}
+T.~Hons, T.~Klimo\v{s}ov\'a, G.~Kucheriya, D.~Mik\v{s}an\'ik,
+J.~Tkadlec and M.~Tyomkyn,
+\href{https://doi.org/10.1137/25M1767376}{Unavoidable subgraphs in
+digraphs with large out-degrees},
+\emph{SIAM J. Discrete Math.} \textbf{40} (2026), 1542--1552.
+Conjecture numbering follows
+\href{https://arxiv.org/abs/2504.20616v2}{arXiv:2504.20616v2}.
+
+\bibitem{zy}
+J.~Zhou and J.~Yan,
+\href{https://arxiv.org/abs/2407.06675v2}{Semi-degree condition
+for arbitrary \(H\)-linked oriented graphs},
+arXiv:2407.06675v2 (2025).
+\end{thebibliography}
+\end{document}
